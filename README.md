@@ -6,6 +6,17 @@ Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditamp
 
 **Demo live:** <https://kelaskita.arieldaud.com> — aplikasi yang sudah berjalan di homeserver, bisa langsung dipakai tanpa memasang apa pun.
 
+## Untuk UTS: V1 dan V2
+
+Aplikasi ini punya dua versi. Saat pertama dibuka, muncul modal untuk memilih versi. Default-nya **V2**. Pilihan bisa diganti kapan saja lewat tombol **Ganti versi** di navbar.
+
+| Versi | Isi | Kode |
+| --- | --- | --- |
+| **V1** | Versi tugas sebelumnya: beranda, jadwal, tugas, dan mata kuliah. | <https://github.com/arieldauddotcom/KelasKita> |
+| **V2** | Versi untuk UTS: semua isi V1 ditambah pengumuman, generator kelompok, data mahasiswa, dan kas kelas. | repo ini |
+
+V1 dan V2 berjalan di aplikasi yang sama. Pilihan versi disimpan di sesi, jadi hilang saat sesi baru. Saat V1 dipilih, menu dan rute fitur baru ditutup oleh middleware `versi.v2`. Pengumuman yang di-pin juga hanya tampil di beranda V2.
+
 ## Latar belakang
 
 Informasi kelas biasanya tersebar: jadwal di grup chat, perubahan jam atau ruangan di pesan yang tenggelam, tugas di caption unggahan, dan pengingat deadline di kepala masing-masing. Akibatnya satu orang telat tahu kelas dipindah, yang lain lupa tenggat, dan tidak ada satu tempat yang bisa dicek bersama.
@@ -37,55 +48,121 @@ KelasKita menyatukan dua hal yang paling sering dicari ke satu beranda: **jadwal
 - **Kelola tugas**: judul, mata kuliah, deskripsi opsional, deadline. Tugas tidak punya status — aplikasi ini untuk kelas bersama, bukan daftar tugas pribadi, jadi penanda "selesai" tidak bermakna. Tugas aktif diurutkan per deadline; yang deadlinenya sudah lewat masuk section **Riwayat tugas** di bagian bawah `/tugas`.
 - **Filter tugas per mata kuliah** di `/tugas`, langsung jalan begitu pilihan dropdown berubah (butuh JavaScript; tanpa JS filter tidak diterapkan).
 
+### Fitur baru di V2
+
+- **Pemilih versi.** Modal muncul sekali di awal dan menutup sendiri setelah 6 detik. Tombol ×, klik latar, dan tombol Escape juga menutupnya. Tombol **Ganti versi** di navbar membukanya lagi.
+- **Pengumuman kelas.** Tulis, pin, dan hapus pengumuman. Maksimal 3 pengumuman bisa di-pin. Pengumuman yang di-pin tampil di atas papan jadwal beranda.
+- **Generator kelompok.** Bagi mahasiswa secara acak ke 2–10 kelompok. Selisih jumlah anggota antar kelompok paling banyak satu orang. Hasil bisa disimpan dengan nama tugas dan mata kuliah, lalu dilihat atau dihapus.
+- **Data mahasiswa.** Daftar NIM dan nama; bisa ditambah, diubah, dan dihapus. Data ini dipakai generator kelompok.
+- **Kas kelas.** Catat pemasukan dan pengeluaran. Halaman menampilkan total pemasukan, total pengeluaran, dan saldo saat ini. Riwayat transaksi bisa dihapus.
+
 ## Tampilan
 
-Gambar diambil dari aplikasi yang berjalan di `127.0.0.1:8000`; berkas aslinya ada di folder [`Screenshoot/`](Screenshoot).
+Gambar diambil dari aplikasi yang berjalan di `127.0.0.1:8000`. Berkas V1 ada di folder [`ScreenshootV1/`](ScreenshootV1), berkas V2 di [`ScreenshootV2/`](ScreenshootV2).
 
-### Beranda
+### V1
+
+#### Beranda
 
 Jadwal 7 hari ke depan di kiri, tugas terdekat di kanan.
 
-![Beranda KelasKita: papan jadwal dan daftar tugas](Screenshoot/Screenshot%202026-12-12%20at%2002.53.08.png)
+![Beranda V1: papan jadwal dan daftar tugas](ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.08.png)
 
-### Daftar tugas
+#### Daftar tugas
 
 Tugas dikelompokkan per jarak deadline, dengan filter mata kuliah di atas dan tombol Ubah/Hapus per tugas.
 
-![Daftar tugas dengan filter mata kuliah](Screenshoot/Screenshot%202026-12-12%20at%2002.53.12.png)
+![Daftar tugas V1 dengan filter mata kuliah](ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.12.png)
 
-### Mata kuliah
+#### Mata kuliah
 
 Data master beserta jadwal per tanggal dan form tambah jadwal inline di tiap kartu.
 
-![Halaman mata kuliah dengan jadwal dan form tambah jadwal](Screenshoot/Screenshot%202026-12-12%20at%2002.53.15.png)
+![Halaman mata kuliah V1 dengan jadwal dan form tambah jadwal](ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.15.png)
 
-### Tambah tugas
+#### Tambah tugas
 
 Form kosong dan form terisi sebelum disimpan.
 
-![Form tambah tugas kosong](Screenshoot/Screenshot%202026-12-12%20at%2002.53.20.png)
+![Form tambah tugas V1 kosong](ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.20.png)
 
-![Form tambah tugas terisi](Screenshoot/Screenshot%202026-12-12%20at%2002.54.28.png)
+![Form tambah tugas V1 terisi](ScreenshootV1/Screenshot%202026-12-12%20at%2002.54.28.png)
 
-### Setelah tugas disimpan
+#### Setelah tugas disimpan
 
 Kembali ke daftar tugas dengan pesan sukses di atas.
 
-![Daftar tugas setelah tugas berhasil ditambahkan](Screenshoot/Screenshot%202026-12-12%20at%2002.54.40.png)
+![Daftar tugas V1 setelah tugas berhasil ditambahkan](ScreenshootV1/Screenshot%202026-12-12%20at%2002.54.40.png)
 
-### Tambah mata kuliah
+#### Tambah mata kuliah
 
 Form kosong, lalu form dengan dua dosen (team teaching) — baris dosen bisa ditambah dan dihapus.
 
-![Form tambah mata kuliah kosong](Screenshoot/Screenshot%202026-12-12%20at%2003.03.13.png)
+![Form tambah mata kuliah V1 kosong](ScreenshootV1/Screenshot%202026-12-12%20at%2003.03.13.png)
 
-![Form tambah mata kuliah dengan dua dosen](Screenshoot/Screenshot%202026-12-12%20at%2003.04.03.png)
+![Form tambah mata kuliah V1 dengan dua dosen](ScreenshootV1/Screenshot%202026-12-12%20at%2003.04.03.png)
 
-### Mata kuliah dengan dua dosen
+#### Mata kuliah dengan dua dosen
 
 Kalau mata kuliah punya lebih dari satu dosen, form jadwal menampilkan dropdown **Dosen**; mata kuliah dengan satu dosen tidak menampilkannya.
 
-![Daftar mata kuliah dengan dropdown dosen pada form jadwal](Screenshoot/Screenshot%202026-12-12%20at%2003.04.13.png)
+![Daftar mata kuliah V1 dengan dropdown dosen pada form jadwal](ScreenshootV1/Screenshot%202026-12-12%20at%2003.04.13.png)
+
+### V2
+
+#### Beranda
+
+Pengumuman yang di-pin tampil di atas papan jadwal. Badge **V2** dan tombol **Ganti versi** ada di navbar.
+
+![Beranda V2 dengan pengumuman yang di-pin](ScreenshootV2/Screenshot%202026-12-14%20at%2021.34.39.png)
+
+#### Pengumuman
+
+Form tulis pengumuman, daftar semua pengumuman, dan tombol pin serta hapus.
+
+![Papan pengumuman V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.34.59.png)
+
+#### Generator kelompok
+
+Masukkan jumlah kelompok, lalu klik **Acak kelompok**. Hasilnya bisa disimpan dengan nama tugas dan mata kuliah.
+
+![Generator pembagian kelompok V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.35.26.png)
+
+#### Data mahasiswa
+
+Daftar mahasiswa diurutkan menurut NIM.
+
+![Daftar mahasiswa V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.35.55.png)
+
+#### Tambah mahasiswa
+
+Form NIM dan nama.
+
+![Form tambah mahasiswa V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.46.20.png)
+
+#### Kas kelas
+
+Ringkasan pemasukan, pengeluaran, dan saldo di atas, lalu form catat transaksi dan riwayatnya.
+
+![Halaman kas kelas V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.36.06.png)
+
+#### Daftar tugas
+
+Sama seperti V1, dengan menu V2 yang ikut tampil di navbar.
+
+![Daftar tugas V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.46.02.png)
+
+#### Tambah tugas
+
+![Form tambah tugas V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.46.42.png)
+
+#### Mata kuliah
+
+![Halaman mata kuliah V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.47.28.png)
+
+#### Tambah mata kuliah
+
+![Form tambah mata kuliah V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.47.44.png)
 
 ## Cara kerja
 
@@ -98,6 +175,8 @@ Kalau mata kuliah punya lebih dari satu dosen, form jadwal menampilkan dropdown 
 7. **Normalisasi di controller.** `storeJadwal` mengosongkan `ruangan` untuk kelas online dan mengosongkan `tautan` untuk kelas tatap muka, supaya tidak ada data lokasi yang bertentangan.
 8. **JavaScript hanya untuk kenyamanan.** Toggle ruangan/tautan mengikuti metode, tombol tambah/hapus baris dosen, dan filter yang langsung submit saat dropdown berubah. Semua form tetap bisa dipakai tanpa JS, kecuali filter otomatis tadi.
 9. **Render Blade + Tailwind.** Tidak ada API atau SPA; setiap halaman dirender server-side.
+10. **Versi disimpan di sesi.** `AturVersi` mengisi default `v2` dan membagikan `$versi` ke semua view. `PastikanVersiV2` menolak rute fitur baru saat sesi berisi `v1` dan mengalihkan ke beranda dengan pesan gagal. Modal versi hanya dibuka sekali per sesi lewat flag `versi_ditanyakan`.
+11. **Pembagian kelompok acak merata.** `PembagiKelompok` mengocok mahasiswa, lalu mengisi kelompok satu per satu. Selisih anggota antar kelompok paling banyak satu orang.
 
 ## Cara penggunaan
 
@@ -141,7 +220,7 @@ touch database/database.sqlite
 Lalu:
 
 ```bash
-php artisan migrate --seed   # skema + data demo (4 mata kuliah, 6 jadwal, 6 tugas)
+php artisan migrate --seed   # skema + data demo (mata kuliah, jadwal, tugas, pengumuman, kas, 22 mahasiswa)
 npm install
 npm run dev                  # atau: npm run build
 php artisan serve
@@ -149,7 +228,7 @@ php artisan serve
 
 Buka `http://localhost:8000`.
 
-> Data demo di `database/seeders/DemoDataSeeder.php` memakai tanggal relatif terhadap hari ini, jadi jadwal dan tugasnya selalu terlihat "dekat". IF305 sengaja dibuat team teaching (dua dosen) sebagai contoh pemilihan dosen per sesi.
+> Data demo di `database/seeders/DemoDataSeeder.php` memakai tanggal relatif terhadap hari ini, jadi jadwal dan tugasnya selalu terlihat "dekat". IF305 sengaja dibuat team teaching (dua dosen) sebagai contoh pemilihan dosen per sesi. `MahasiswaSeeder` mengisi 22 mahasiswa agar generator kelompok di V2 langsung bisa dicoba.
 
 ## Halaman
 
@@ -160,17 +239,28 @@ Buka `http://localhost:8000`.
 | `/tugas/create`, `/tugas/{id}/edit` | Form tambah/ubah tugas |
 | `/mata-kuliah` | Daftar mata kuliah + jadwal per tanggal, form tambah jadwal inline |
 | `/mata-kuliah/create`, `/mata-kuliah/{id}/edit` | Form tambah/ubah mata kuliah (dosen bisa lebih dari satu baris) |
+| `POST /versi` | Simpan pilihan versi (V1/V2) ke sesi |
+| `/pengumuman` | Papan pengumuman, pin maksimal 3 (**V2**) |
+| `/kelompok` | Generator dan riwayat pembagian kelompok (**V2**) |
+| `/mahasiswa`, `/mahasiswa/create`, `/mahasiswa/{id}/edit` | Data mahasiswa (**V2**) |
+| `/kas` | Kas kelas: pemasukan, pengeluaran, saldo (**V2**) |
 
 ## Struktur penting
 
 ```
 app/Enums/MetodeKuliah.php          TatapMuka / Online + label & warna badge
-app/Http/Controllers/               PapanJadwalController, TugasController, MataKuliahController
-app/Http/Requests/                  MataKuliahRequest, JadwalKuliahRequest, StoreTugasRequest
-app/Models/                         MataKuliah, JadwalKuliah, Tugas
+app/Enums/JenisTransaksi.php        Pemasukan / Pengeluaran + label & warna badge
+app/Http/Controllers/               PapanJadwal, Tugas, MataKuliah, Pengumuman, Kelompok, Mahasiswa, Kas, Versi
+app/Http/Middleware/AturVersi.php   Default versi v2 & bagikan $versi ke view
+app/Http/Middleware/PastikanVersiV2.php  Blokir fitur V2 saat mode V1
+app/Http/Requests/                  MataKuliah, JadwalKuliah, StoreTugas, StorePengumuman, Mahasiswa, StorePembagianKelompok, StoreTransaksiKas
+app/Models/                         MataKuliah, JadwalKuliah, Tugas, Pengumuman, Mahasiswa, PembagianKelompok, AnggotaKelompok, TransaksiKas
 app/Support/Tanggal.php             Label tanggal relatif & format panjang (WITA)
 app/Support/GrupTugas.php           Pengelompokan tugas berdasarkan deadline
-database/seeders/DemoDataSeeder.php Data demo
+app/Support/PembagiKelompok.php     Pembagian mahasiswa acak ke beberapa kelompok
+app/Support/Uang.php                Format rupiah
+database/seeders/DemoDataSeeder.php Data demo (termasuk pengumuman & kas)
+database/seeders/MahasiswaSeeder.php Data 22 mahasiswa untuk demo kelompok
 ```
 
 ## Skema data
@@ -180,8 +270,13 @@ database/seeders/DemoDataSeeder.php Data demo
 | `mata_kuliah` | `kode` (unik), `nama`, `dosen` (JSON array nama), `sks`, `warna` (default `#6366f1`) |
 | `jadwal_kuliah` | `mata_kuliah_id`, `tanggal`, `jam_mulai`, `jam_selesai`, `metode`, `dosen` (nullable), `ruangan`, `tautan`, `catatan` |
 | `tugas` | `mata_kuliah_id`, `judul`, `deskripsi`, `deadline` |
+| `pengumuman` | `judul`, `isi`, `pinned` (indeks) |
+| `mahasiswa` | `nim` (unik), `nama` |
+| `pembagian_kelompok` | `mata_kuliah_id`, `nama_tugas`, `jumlah_kelompok` |
+| `anggota_kelompok` | `pembagian_kelompok_id`, `mahasiswa_id`, `nomor_kelompok` (unik per pasangan) |
+| `transaksi_kas` | `jenis` (`pemasukan`/`pengeluaran`), `keterangan`, `jumlah`, `tanggal` |
 
-`mata_kuliah` → `jadwal_kuliah` (1:N) dan `tugas` (1:N), keduanya `cascadeOnDelete`. Dosen disimpan sebagai array di mata kuliah dan sebagai nama tunggal di tiap sesi jadwal, sehingga menghapus satu dosen dari mata kuliah tidak merusak jadwal lama.
+`mata_kuliah` → `jadwal_kuliah` (1:N) dan `tugas` (1:N), keduanya `cascadeOnDelete`. Dosen disimpan sebagai array di mata kuliah dan sebagai nama tunggal di tiap sesi jadwal, sehingga menghapus satu dosen dari mata kuliah tidak merusak jadwal lama. `pembagian_kelompok` → `anggota_kelompok` (1:N), dan `mahasiswa` dipakai di `anggota_kelompok`; keduanya juga `cascadeOnDelete`.
 
 ## Tes
 
@@ -189,7 +284,7 @@ database/seeders/DemoDataSeeder.php Data demo
 php artisan test
 ```
 
-32 tes mencakup pengelompokan tanggal di beranda, urutan jam, tampilan online vs tatap muka, dosen wajib & team teaching, validasi jadwal dan tugas, filter mata kuliah, serta penghapusan berantai.
+58 tes mencakup pengelompokan tanggal di beranda, urutan jam, tampilan online vs tatap muka, dosen wajib & team teaching, validasi jadwal dan tugas, filter mata kuliah, penghapusan berantai, pemilih versi V1/V2, pengumuman & batas pin, generator kelompok, data mahasiswa, serta kas dan saldonya.
 
 ## Catatan
 
