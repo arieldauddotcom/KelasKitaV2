@@ -6,6 +6,8 @@ Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditamp
 
 **Demo live:** <https://kelaskita.arieldaud.com> — aplikasi yang sudah berjalan di homeserver, bisa langsung dipakai tanpa memasang apa pun.
 
+**Demo live (Backup):** <https://kelaskita.infinityfree.me/> — terpasang di infinityfree
+
 ## Untuk UTS: V1 dan V2
 
 Aplikasi ini punya dua versi. Saat pertama dibuka, muncul modal untuk memilih versi. Default-nya **V2**. Pilihan bisa diganti kapan saja lewat tombol **Ganti versi** di navbar.
