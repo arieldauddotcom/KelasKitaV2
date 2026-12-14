@@ -64,6 +64,12 @@ Gambar diambil dari aplikasi yang berjalan di `127.0.0.1:8000`. V2 tampil lebih 
 
 ### V2 (versi UTS)
 
+#### Modal pilih versi
+
+Modal muncul sekali di awal sesi. **V2** bertanda **Default** dan sudah terpilih. Modal menutup sendiri setelah 6 detik; tombol ×, klik latar, atau Escape juga menutupnya.
+
+![Modal pilih versi V1 atau V2](ScreenshootV2/Screenshot%202026-12-14%20at%2022.20.31.png)
+
 #### Beranda dengan pengumuman
 
 Pengumuman yang di-pin tampil di atas papan jadwal. Badge **V2** dan tombol **Ganti versi** ada di navbar.

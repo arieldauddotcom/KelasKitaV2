@@ -31,6 +31,8 @@ Saat halaman pertama dibuka, muncul modal pilihan versi:
 - Modal juga bisa ditutup langsung: klik tombol **×**, klik latar gelap, atau tekan **Escape**.
 - Modal hanya muncul sekali per sesi. Setelah itu tidak muncul lagi.
 
+Gambar modalnya ada di Bab 10.
+
 ## 2.2 Tombol Ganti versi
 
 Tombol **Ganti versi** ada di navbar, di samping badge versi yang sedang aktif (**V1** atau **V2**). Klik tombol itu untuk membuka modal lagi, lalu pilih versi lain.
@@ -199,6 +201,12 @@ Setiap entri jadwal menyimpan tanggal, jam mulai/selesai, metode, dan dosen peng
 # 10. Tampilan V2
 
 Gambar diambil dari aplikasi yang berjalan di `127.0.0.1:8000`. Berkas aslinya ada di folder [`ScreenshootV2/`](../ScreenshootV2).
+
+## Modal pilih versi
+
+Modal muncul sekali di awal sesi. **V2** bertanda **Default** dan sudah terpilih. Modal menutup sendiri setelah 6 detik; tombol **×**, klik latar, atau **Escape** juga menutupnya.
+
+![Modal pilih versi V1 atau V2](../ScreenshootV2/Screenshot%202026-12-14%20at%2022.20.31.png)
 
 ## Beranda dengan pengumuman
 
