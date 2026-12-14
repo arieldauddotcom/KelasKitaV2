@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Bangun ulang PDF panduan: docs/panduan.md -> KelasKita-Panduan.pdf
+# Bangun ulang PDF panduan.
+#   docs/build-panduan.sh        -> docs/panduan.md    -> KelasKita-Panduan.pdf
+#   docs/build-panduan.sh v2     -> docs/panduan-v2.md -> KelasKitaV2-Panduan.pdf
 # Butuh: pandoc, Google Chrome, pdftotext (poppler), python3.
 set -euo pipefail
 
@@ -8,18 +10,42 @@ cd "$ROOT"
 
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 TMP="$(mktemp -d)"
-OUT="$ROOT/KelasKita-Panduan.pdf"
+META=()
+
+case "${1:-v1}" in
+  v1)
+    SRC="docs/panduan.md"
+    TITLE="Panduan KelasKita"
+    OUT="$ROOT/KelasKita-Panduan.pdf"
+    ;;
+  v2)
+    SRC="docs/panduan-v2.md"
+    TITLE="Panduan KelasKita V2"
+    OUT="$ROOT/KelasKitaV2-Panduan.pdf"
+    META=(
+      --metadata kicker="Panduan V2 · UTS"
+      --metadata judul-sampul="KelasKita V2"
+      --metadata sub-sampul="Versi UTS: beranda, tugas, dan mata kuliah dari V1, ditambah pengumuman, data mahasiswa, generator kelompok, dan kas kelas."
+    )
+    ;;
+  *)
+    echo "argumen tidak dikenal: $1 (pakai v1 atau v2)" >&2
+    exit 1
+    ;;
+esac
+
 HTML="$TMP/panduan.html"
 
 build_html() {
-  pandoc docs/panduan.md \
+  pandoc "$SRC" \
     -f markdown -t html5 --standalone --embed-resources \
     --resource-path=docs:. \
     --css docs/panduan.css \
     --template=docs/template.html \
     --toc --toc-depth=2 \
     --metadata lang=id \
-    --metadata title="Panduan KelasKita" \
+    --metadata title="$TITLE" \
+    ${META[@]+"${META[@]}"} \
     -o "$1"
 }
 
@@ -52,12 +78,19 @@ if not anchors:
     print("tidak ada judul bernomor ditemukan")
     sys.exit(1)
 
+judul_semua = [norm(j) for _, j in anchors]
+teks_halaman = [norm(p) for p in pages]
+
+def halaman_daftar_isi(i):
+    # Halaman daftar isi memuat banyak judul sekaligus; halaman isi hanya satu.
+    return sum(1 for t in judul_semua if t in teks_halaman[i]) >= 3
+
 def halaman(judul):
     target = norm(judul)
-    for i, text in enumerate(pages):
-        if i < 2:  # lewati sampul dan daftar isi
+    for i, text in enumerate(teks_halaman):
+        if i < 2 or halaman_daftar_isi(i):  # lewati sampul dan daftar isi
             continue
-        if target in norm(text):
+        if target in text:
             return i + 1
     return None
 

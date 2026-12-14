@@ -10,9 +10,9 @@ $endfor$
 <body>
 
 <div class="cover">
-  <p class="cover-kicker">Panduan Penggunaan &amp; Alur Kerja</p>
-  <div class="cover-title">KelasKita</div>
-  <p class="cover-sub">Papan jadwal kuliah dan daftar tugas berdeadline untuk satu angkatan &mdash; tanpa login, tanpa akun.</p>
+  <p class="cover-kicker">$if(kicker)$$kicker$$else$Panduan Penggunaan &amp; Alur Kerja$endif$</p>
+  <div class="cover-title">$if(judul-sampul)$$judul-sampul$$else$KelasKita$endif$</div>
+  <p class="cover-sub">$if(sub-sampul)$$sub-sampul$$else$Papan jadwal kuliah dan daftar tugas berdeadline untuk satu angkatan &mdash; tanpa login, tanpa akun.$endif$</p>
   <p class="cover-demo">Demo live: <strong>kelaskita.arieldaud.com</strong></p>
   <div class="cover-meta">
     <p>Laravel 13 &middot; Blade &middot; Tailwind CSS v4</p>

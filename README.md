@@ -17,6 +17,8 @@ Aplikasi ini punya dua versi. Saat pertama dibuka, muncul modal untuk memilih ve
 
 V1 dan V2 berjalan di aplikasi yang sama. Pilihan versi disimpan di sesi, jadi hilang saat sesi baru. Saat V1 dipilih, menu dan rute fitur baru ditutup oleh middleware `versi.v2`. Pengumuman yang di-pin juga hanya tampil di beranda V2.
 
+Panduan lengkap V2 dalam bentuk PDF: [`KelasKitaV2-Panduan.pdf`](KelasKitaV2-Panduan.pdf). Sumbernya `docs/panduan-v2.md`; bangun ulang dengan `bash docs/build-panduan.sh v2`.
+
 ## Latar belakang
 
 Informasi kelas biasanya tersebar: jadwal di grup chat, perubahan jam atau ruangan di pesan yang tenggelam, tugas di caption unggahan, dan pengingat deadline di kepala masing-masing. Akibatnya satu orang telat tahu kelas dipindah, yang lain lupa tenggat, dan tidak ada satu tempat yang bisa dicek bersama.

@@ -165,53 +165,53 @@ Setelah tiga langkah itu, beranda sudah bisa dipakai bersama; sisanya hanya pemb
 
 # 8. Tampilan
 
-Gambar diambil dari aplikasi yang berjalan di `127.0.0.1:8000`; berkas aslinya ada di folder [`Screenshoot/`](../Screenshoot).
+Gambar diambil dari aplikasi yang berjalan di `127.0.0.1:8000`; berkas aslinya ada di folder [`ScreenshootV1/`](../ScreenshootV1).
 
 ## Beranda
 
 Jadwal 7 hari ke depan di kiri, tugas terdekat di kanan.
 
-![Beranda KelasKita: papan jadwal dan daftar tugas](../Screenshoot/Screenshot%202026-12-12%20at%2002.53.08.png)
+![Beranda KelasKita: papan jadwal dan daftar tugas](../ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.08.png)
 
 ## Daftar tugas
 
 Tugas dikelompokkan per jarak deadline, dengan filter mata kuliah di atas dan tombol Ubah/Hapus per tugas.
 
-![Daftar tugas dengan filter mata kuliah](../Screenshoot/Screenshot%202026-12-12%20at%2002.53.12.png)
+![Daftar tugas dengan filter mata kuliah](../ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.12.png)
 
 ## Mata kuliah
 
 Data master beserta jadwal per tanggal dan form tambah jadwal inline di tiap kartu.
 
-![Halaman mata kuliah dengan jadwal dan form tambah jadwal](../Screenshoot/Screenshot%202026-12-12%20at%2002.53.15.png)
+![Halaman mata kuliah dengan jadwal dan form tambah jadwal](../ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.15.png)
 
 ## Tambah tugas
 
 Form kosong dan form terisi sebelum disimpan.
 
-![Form tambah tugas kosong](../Screenshoot/Screenshot%202026-12-12%20at%2002.53.20.png)
+![Form tambah tugas kosong](../ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.20.png)
 
-![Form tambah tugas terisi](../Screenshoot/Screenshot%202026-12-12%20at%2002.54.28.png)
+![Form tambah tugas terisi](../ScreenshootV1/Screenshot%202026-12-12%20at%2002.54.28.png)
 
 ## Setelah tugas disimpan
 
 Kembali ke daftar tugas dengan pesan sukses di atas.
 
-![Daftar tugas setelah tugas berhasil ditambahkan](../Screenshoot/Screenshot%202026-12-12%20at%2002.54.40.png)
+![Daftar tugas setelah tugas berhasil ditambahkan](../ScreenshootV1/Screenshot%202026-12-12%20at%2002.54.40.png)
 
 ## Tambah mata kuliah
 
 Form kosong, lalu form dengan dua dosen (*team teaching*) — baris dosen bisa ditambah dan dihapus.
 
-![Form tambah mata kuliah kosong](../Screenshoot/Screenshot%202026-12-12%20at%2003.03.13.png)
+![Form tambah mata kuliah kosong](../ScreenshootV1/Screenshot%202026-12-12%20at%2003.03.13.png)
 
-![Form tambah mata kuliah dengan dua dosen](../Screenshoot/Screenshot%202026-12-12%20at%2003.04.03.png)
+![Form tambah mata kuliah dengan dua dosen](../ScreenshootV1/Screenshot%202026-12-12%20at%2003.04.03.png)
 
 ## Mata kuliah dengan dua dosen
 
 Kalau mata kuliah punya lebih dari satu dosen, form jadwal menampilkan dropdown **Dosen**; mata kuliah dengan satu dosen tidak menampilkannya.
 
-![Daftar mata kuliah dengan dropdown dosen pada form jadwal](../Screenshoot/Screenshot%202026-12-12%20at%2003.04.13.png)
+![Daftar mata kuliah dengan dropdown dosen pada form jadwal](../ScreenshootV1/Screenshot%202026-12-12%20at%2003.04.13.png)
 
 # 9. Menjalankan sendiri
 
