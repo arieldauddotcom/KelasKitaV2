@@ -84,7 +84,20 @@
                 </article>
             @endforeach
         </div>
-    @endif
+
+        <div class="mt-6 rounded-xl border border-slate-200 bg-white p-4">
+            <h2 class="text-base font-semibold text-slate-900">Simpan hasil ini?</h2>
+            <p class="mt-1 text-sm text-slate-500">
+                Hasil acak di atas belum tersimpan. Isi nama tugas dan pilih mata kuliah bila ingin menyimpannya.
+                Bila tidak, biarkan saja dan acak ulang kapan perlu.
+            </p>
+
+            @if ($mataKuliah->isEmpty())
+                <div class="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+                    Belum ada mata kuliah. Tambahkan dulu di
+                    <a href="{{ route('mata-kuliah.index') }}" class="font-medium underline">halaman mata kuliah</a>.
+                </div>
+            @endif
 
             <form method="POST" action="{{ route('kelompok.simpan') }}" class="mt-4 grid gap-3 sm:grid-cols-2">
                 @csrf
@@ -140,4 +153,60 @@
         </div>
     @endif
 
+    <div class="mt-10">
+        <h2 class="mb-3 text-lg font-semibold text-slate-900">Hasil tersimpan</h2>
+
+        @if ($tersimpan->isEmpty())
+            <p class="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-6 text-center text-sm text-slate-500">
+                Belum ada hasil kelompok yang disimpan.
+            </p>
+        @else
+            <div class="space-y-4">
+                @foreach ($tersimpan as $pembagian)
+                    <article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <h3 class="font-semibold text-slate-900">{{ $pembagian->nama_tugas }}</h3>
+                                <p class="mt-0.5 text-sm text-slate-500">
+                                    @if ($pembagian->mataKuliah)
+                                        {{ $pembagian->mataKuliah->kode }} · {{ $pembagian->mataKuliah->nama }}
+                                    @else
+                                        Mata kuliah sudah dihapus
+                                    @endif
+                                    · {{ $pembagian->jumlah_kelompok }} kelompok
+                                    · {{ $pembagian->created_at->format('d/m/Y H:i') }}
+                                </p>
+                            </div>
+
+                            <form method="POST" action="{{ route('kelompok.destroy', $pembagian) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button class="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50">
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                            @foreach ($pembagian->daftarKelompok() as $nomor => $anggota)
+                                <div class="rounded-lg bg-slate-50 p-3">
+                                    <h4 class="text-sm font-semibold text-slate-700">Kelompok {{ $nomor }}</h4>
+                                    <ol class="mt-1.5 space-y-1 text-sm text-slate-700">
+                                        @foreach ($anggota as $orang)
+                                            <li class="flex items-baseline gap-2">
+                                                <span>{{ $orang->mahasiswa?->nama ?? 'Mahasiswa sudah dihapus' }}</span>
+                                                <span class="ml-auto font-mono text-[11px] text-slate-400">
+                                                    {{ $orang->mahasiswa?->nim }}
+                                                </span>
+                                            </li>
+                                        @endforeach
+                                    </ol>
+                                </div>
+                            @endforeach
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        @endif
+    </div>
 @endsection
