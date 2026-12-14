@@ -44,6 +44,11 @@
                         'bg-white text-slate-900 shadow-sm' => request()->is('mahasiswa*'),
                         'text-slate-600 hover:text-slate-900' => ! request()->is('mahasiswa*'),
                     ])>Mahasiswa</a>
+                    <a href="{{ url('/kas') }}" @class([
+                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
+                        'bg-white text-slate-900 shadow-sm' => request()->is('kas*'),
+                        'text-slate-600 hover:text-slate-900' => ! request()->is('kas*'),
+                    ])>Kas</a>
                 </nav>
 
                 <button

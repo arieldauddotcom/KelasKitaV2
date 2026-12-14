@@ -2,10 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Enums\JenisTransaksi;
 use App\Enums\MetodeKuliah;
 use App\Models\JadwalKuliah;
 use App\Models\MataKuliah;
 use App\Models\Pengumuman;
+use App\Models\TransaksiKas;
 use App\Models\Tugas;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
@@ -173,5 +175,16 @@ class DemoDataSeeder extends Seeder
             'isi' => 'Kuis query lanjutan digeser ke pekan depan. Materi tetap sama.',
             'pinned' => false,
         ]);
+
+        $kas = [
+            ['jenis' => JenisTransaksi::Pemasukan, 'keterangan' => 'Iuran kas mingguan', 'jumlah' => 350000, 'tanggal' => $hariIni->subDays(7)],
+            ['jenis' => JenisTransaksi::Pemasukan, 'keterangan' => 'Patungan cetak modul', 'jumlah' => 750000, 'tanggal' => $hariIni->subDays(4)],
+            ['jenis' => JenisTransaksi::Pengeluaran, 'keterangan' => 'Cetak modul IF305', 'jumlah' => 420000, 'tanggal' => $hariIni->subDays(3)],
+            ['jenis' => JenisTransaksi::Pengeluaran, 'keterangan' => 'Konsumsi rapat kelas', 'jumlah' => 150000, 'tanggal' => $hariIni->subDays(1)],
+        ];
+
+        foreach ($kas as $entri) {
+            TransaksiKas::create($entri);
+        }
     }
 }
