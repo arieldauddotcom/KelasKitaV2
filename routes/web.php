@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\KasController;
+use App\Http\Controllers\KelompokController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\PapanJadwalController;
