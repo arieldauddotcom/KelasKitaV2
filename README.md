@@ -58,13 +58,75 @@ KelasKita menyatukan dua hal yang paling sering dicari ke satu beranda: **jadwal
 
 ## Tampilan
 
-Gambar diambil dari aplikasi yang berjalan di `127.0.0.1:8000`. Berkas V1 ada di folder [`ScreenshootV1/`](ScreenshootV1), berkas V2 di [`ScreenshootV2/`](ScreenshootV2).
+Gambar diambil dari aplikasi yang berjalan di `127.0.0.1:8000`. V2 tampil lebih dulu, lalu V1. Berkas V2 ada di folder [`ScreenshootV2/`](ScreenshootV2), berkas V1 di [`ScreenshootV1/`](ScreenshootV1).
 
-### V1
+### V2 (versi UTS)
+
+#### Beranda dengan pengumuman
+
+Pengumuman yang di-pin tampil di atas papan jadwal. Badge **V2** dan tombol **Ganti versi** ada di navbar.
+
+![Beranda V2 dengan pengumuman yang di-pin](ScreenshootV2/Screenshot%202026-12-14%20at%2021.34.39.png)
+
+#### Papan pengumuman
+
+Form tulis pengumuman di atas, daftar semua pengumuman di bawah. Tiap pengumuman punya tombol pin dan hapus.
+
+![Papan pengumuman V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.34.59.png)
+
+#### Generator kelompok
+
+Masukkan jumlah kelompok, lalu klik **Acak kelompok**. Hasilnya tampil per kelompok dan bisa disimpan.
+
+![Generator pembagian kelompok V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.35.26.png)
+
+#### Data mahasiswa
+
+Daftar mahasiswa diurutkan menurut NIM, dengan tombol Ubah dan Hapus di tiap baris.
+
+![Daftar mahasiswa V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.35.55.png)
+
+#### Tambah mahasiswa
+
+Form isian NIM dan nama lengkap.
+
+![Form tambah mahasiswa V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.46.20.png)
+
+#### Kas kelas
+
+Ringkasan total pemasukan, total pengeluaran, dan saldo di atas. Di bawahnya form catat transaksi dan riwayat transaksi.
+
+![Halaman kas kelas V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.36.06.png)
+
+#### Daftar tugas
+
+Sama seperti V1, dengan menu V2 yang ikut tampil di navbar. Tugas dikelompokkan per jarak deadline.
+
+![Daftar tugas V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.46.02.png)
+
+#### Tambah tugas
+
+Form judul, mata kuliah, deadline, dan deskripsi opsional.
+
+![Form tambah tugas V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.46.42.png)
+
+#### Mata kuliah
+
+Data master beserta jadwal per tanggal dan form tambah jadwal inline di tiap kartu.
+
+![Halaman mata kuliah V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.47.28.png)
+
+#### Tambah mata kuliah
+
+Form kode, nama, dosen (bisa lebih dari satu), dan SKS.
+
+![Form tambah mata kuliah V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.47.44.png)
+
+### V1 (versi tugas)
 
 #### Beranda
 
-Jadwal 7 hari ke depan di kiri, tugas terdekat di kanan.
+Jadwal 7 hari ke depan di kiri, tugas terdekat di kanan. Tidak ada pengumuman.
 
 ![Beranda V1: papan jadwal dan daftar tugas](ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.08.png)
 
@@ -80,11 +142,15 @@ Data master beserta jadwal per tanggal dan form tambah jadwal inline di tiap kar
 
 ![Halaman mata kuliah V1 dengan jadwal dan form tambah jadwal](ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.15.png)
 
-#### Tambah tugas
+#### Tambah tugas (form kosong)
 
-Form kosong dan form terisi sebelum disimpan.
+Form kosong sebelum diisi.
 
 ![Form tambah tugas V1 kosong](ScreenshootV1/Screenshot%202026-12-12%20at%2002.53.20.png)
+
+#### Tambah tugas (form terisi)
+
+Form terisi sebelum disimpan: judul, mata kuliah, deadline, dan deskripsi.
 
 ![Form tambah tugas V1 terisi](ScreenshootV1/Screenshot%202026-12-12%20at%2002.54.28.png)
 
@@ -94,11 +160,15 @@ Kembali ke daftar tugas dengan pesan sukses di atas.
 
 ![Daftar tugas V1 setelah tugas berhasil ditambahkan](ScreenshootV1/Screenshot%202026-12-12%20at%2002.54.40.png)
 
-#### Tambah mata kuliah
+#### Tambah mata kuliah (form kosong)
 
-Form kosong, lalu form dengan dua dosen (team teaching) — baris dosen bisa ditambah dan dihapus.
+Form kosong dengan satu baris dosen.
 
 ![Form tambah mata kuliah V1 kosong](ScreenshootV1/Screenshot%202026-12-12%20at%2003.03.13.png)
+
+#### Tambah mata kuliah (dua dosen)
+
+Form dengan dua dosen (team teaching). Baris dosen bisa ditambah dan dihapus.
 
 ![Form tambah mata kuliah V1 dengan dua dosen](ScreenshootV1/Screenshot%202026-12-12%20at%2003.04.03.png)
 
@@ -107,62 +177,6 @@ Form kosong, lalu form dengan dua dosen (team teaching) — baris dosen bisa dit
 Kalau mata kuliah punya lebih dari satu dosen, form jadwal menampilkan dropdown **Dosen**; mata kuliah dengan satu dosen tidak menampilkannya.
 
 ![Daftar mata kuliah V1 dengan dropdown dosen pada form jadwal](ScreenshootV1/Screenshot%202026-12-12%20at%2003.04.13.png)
-
-### V2
-
-#### Beranda
-
-Pengumuman yang di-pin tampil di atas papan jadwal. Badge **V2** dan tombol **Ganti versi** ada di navbar.
-
-![Beranda V2 dengan pengumuman yang di-pin](ScreenshootV2/Screenshot%202026-12-14%20at%2021.34.39.png)
-
-#### Pengumuman
-
-Form tulis pengumuman, daftar semua pengumuman, dan tombol pin serta hapus.
-
-![Papan pengumuman V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.34.59.png)
-
-#### Generator kelompok
-
-Masukkan jumlah kelompok, lalu klik **Acak kelompok**. Hasilnya bisa disimpan dengan nama tugas dan mata kuliah.
-
-![Generator pembagian kelompok V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.35.26.png)
-
-#### Data mahasiswa
-
-Daftar mahasiswa diurutkan menurut NIM.
-
-![Daftar mahasiswa V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.35.55.png)
-
-#### Tambah mahasiswa
-
-Form NIM dan nama.
-
-![Form tambah mahasiswa V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.46.20.png)
-
-#### Kas kelas
-
-Ringkasan pemasukan, pengeluaran, dan saldo di atas, lalu form catat transaksi dan riwayatnya.
-
-![Halaman kas kelas V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.36.06.png)
-
-#### Daftar tugas
-
-Sama seperti V1, dengan menu V2 yang ikut tampil di navbar.
-
-![Daftar tugas V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.46.02.png)
-
-#### Tambah tugas
-
-![Form tambah tugas V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.46.42.png)
-
-#### Mata kuliah
-
-![Halaman mata kuliah V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.47.28.png)
-
-#### Tambah mata kuliah
-
-![Form tambah mata kuliah V2](ScreenshootV2/Screenshot%202026-12-14%20at%2021.47.44.png)
 
 ## Cara kerja
 
