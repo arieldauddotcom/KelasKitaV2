@@ -18,7 +18,7 @@
             </a>
 
             <div class="flex items-center gap-3">
-                <nav class="flex items-center gap-0.5 rounded-xl bg-slate-100 p-1 text-[13px] font-medium sm:gap-1 sm:text-sm">
+                <nav class="flex flex-wrap items-center gap-0.5 rounded-xl bg-slate-100 p-1 text-[13px] font-medium sm:gap-1 sm:text-sm">
                     <a href="{{ url('/') }}" @class([
                         'rounded-lg px-2.5 py-1.5 transition sm:px-3',
                         'bg-white text-slate-900 shadow-sm' => request()->is('/'),
@@ -34,6 +34,11 @@
                         'bg-white text-slate-900 shadow-sm' => request()->is('mata-kuliah*'),
                         'text-slate-600 hover:text-slate-900' => ! request()->is('mata-kuliah*'),
                     ])>Mata Kuliah</a>
+                    <a href="{{ url('/mahasiswa') }}" @class([
+                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
+                        'bg-white text-slate-900 shadow-sm' => request()->is('mahasiswa*'),
+                        'text-slate-600 hover:text-slate-900' => ! request()->is('mahasiswa*'),
+                    ])>Mahasiswa</a>
                 </nav>
 
                 <button
@@ -57,6 +62,12 @@
         @if (session('sukses'))
             <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
                 {{ session('sukses') }}
+            </div>
+        @endif
+
+        @if (session('gagal'))
+            <div class="mb-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                {{ session('gagal') }}
             </div>
         @endif
 
