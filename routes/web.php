@@ -7,9 +7,12 @@ use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\PapanJadwalController;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\TugasController;
+use App\Http\Controllers\VersiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PapanJadwalController::class, 'index'])->name('papan');
+
+Route::post('/versi', [VersiController::class, 'pilih'])->name('versi.pilih');
 
 Route::controller(TugasController::class)->group(function () {
     Route::get('/tugas', 'index')->name('tugas.index');
@@ -31,21 +34,21 @@ Route::controller(MataKuliahController::class)->group(function () {
     Route::delete('/mata-kuliah/{mataKuliah}/jadwal/{jadwal}', 'destroyJadwal')->name('mata-kuliah.jadwal.destroy');
 });
 
-Route::controller(PengumumanController::class)->group(function () {
+Route::middleware('versi.v2')->controller(PengumumanController::class)->group(function () {
     Route::get('/pengumuman', 'index')->name('pengumuman.index');
     Route::post('/pengumuman', 'store')->name('pengumuman.store');
     Route::post('/pengumuman/{pengumuman}/pin', 'pin')->name('pengumuman.pin');
     Route::delete('/pengumuman/{pengumuman}', 'destroy')->name('pengumuman.destroy');
 });
 
-Route::controller(KelompokController::class)->group(function () {
+Route::middleware('versi.v2')->controller(KelompokController::class)->group(function () {
     Route::get('/kelompok', 'index')->name('kelompok.index');
     Route::post('/kelompok', 'bagi')->name('kelompok.bagi');
     Route::post('/kelompok/simpan', 'simpan')->name('kelompok.simpan');
     Route::delete('/kelompok/{pembagianKelompok}', 'destroy')->name('kelompok.destroy');
 });
 
-Route::controller(MahasiswaController::class)->group(function () {
+Route::middleware('versi.v2')->controller(MahasiswaController::class)->group(function () {
     Route::get('/mahasiswa', 'index')->name('mahasiswa.index');
     Route::get('/mahasiswa/create', 'create')->name('mahasiswa.create');
     Route::post('/mahasiswa', 'store')->name('mahasiswa.store');
@@ -54,7 +57,7 @@ Route::controller(MahasiswaController::class)->group(function () {
     Route::delete('/mahasiswa/{mahasiswa}', 'destroy')->name('mahasiswa.destroy');
 });
 
-Route::controller(KasController::class)->group(function () {
+Route::middleware('versi.v2')->controller(KasController::class)->group(function () {
     Route::get('/kas', 'index')->name('kas.index');
     Route::post('/kas', 'store')->name('kas.store');
     Route::delete('/kas/{transaksiKas}', 'destroy')->name('kas.destroy');

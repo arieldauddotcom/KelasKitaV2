@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\AturVersi;
+use App\Http\Middleware\PastikanVersiV2;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +14,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->web(append: [
+            AturVersi::class,
+        ]);
+
+        $middleware->alias([
+            'versi.v2' => PastikanVersiV2::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

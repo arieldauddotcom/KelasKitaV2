@@ -34,27 +34,39 @@
                         'bg-white text-slate-900 shadow-sm' => request()->is('mata-kuliah*'),
                         'text-slate-600 hover:text-slate-900' => ! request()->is('mata-kuliah*'),
                     ])>Mata Kuliah</a>
-                    <a href="{{ url('/pengumuman') }}" @class([
-                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
-                        'bg-white text-slate-900 shadow-sm' => request()->is('pengumuman*'),
-                        'text-slate-600 hover:text-slate-900' => ! request()->is('pengumuman*'),
-                    ])>Pengumuman</a>
-                    <a href="{{ url('/kelompok') }}" @class([
-                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
-                        'bg-white text-slate-900 shadow-sm' => request()->is('kelompok*'),
-                        'text-slate-600 hover:text-slate-900' => ! request()->is('kelompok*'),
-                    ])>Kelompok</a>
-                    <a href="{{ url('/mahasiswa') }}" @class([
-                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
-                        'bg-white text-slate-900 shadow-sm' => request()->is('mahasiswa*'),
-                        'text-slate-600 hover:text-slate-900' => ! request()->is('mahasiswa*'),
-                    ])>Mahasiswa</a>
-                    <a href="{{ url('/kas') }}" @class([
-                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
-                        'bg-white text-slate-900 shadow-sm' => request()->is('kas*'),
-                        'text-slate-600 hover:text-slate-900' => ! request()->is('kas*'),
-                    ])>Kas</a>
+                    @if ($versi === 'v2')
+                        <a href="{{ url('/pengumuman') }}" @class([
+                            'rounded-lg px-2.5 py-1.5 transition sm:px-3',
+                            'bg-white text-slate-900 shadow-sm' => request()->is('pengumuman*'),
+                            'text-slate-600 hover:text-slate-900' => ! request()->is('pengumuman*'),
+                        ])>Pengumuman</a>
+                        <a href="{{ url('/kelompok') }}" @class([
+                            'rounded-lg px-2.5 py-1.5 transition sm:px-3',
+                            'bg-white text-slate-900 shadow-sm' => request()->is('kelompok*'),
+                            'text-slate-600 hover:text-slate-900' => ! request()->is('kelompok*'),
+                        ])>Kelompok</a>
+                        <a href="{{ url('/mahasiswa') }}" @class([
+                            'rounded-lg px-2.5 py-1.5 transition sm:px-3',
+                            'bg-white text-slate-900 shadow-sm' => request()->is('mahasiswa*'),
+                            'text-slate-600 hover:text-slate-900' => ! request()->is('mahasiswa*'),
+                        ])>Mahasiswa</a>
+                        <a href="{{ url('/kas') }}" @class([
+                            'rounded-lg px-2.5 py-1.5 transition sm:px-3',
+                            'bg-white text-slate-900 shadow-sm' => request()->is('kas*'),
+                            'text-slate-600 hover:text-slate-900' => ! request()->is('kas*'),
+                        ])>Kas</a>
+                    @endif
                 </nav>
+
+                <button
+                    type="button"
+                    data-buka-versi
+                    aria-label="Ganti versi aplikasi"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:border-indigo-300 hover:text-indigo-600 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600"
+                >
+                    <span class="grid size-5 place-items-center rounded-full bg-slate-900 text-[10px] font-bold text-white">{{ strtoupper($versi) }}</span>
+                    <span class="hidden sm:inline">Ganti versi</span>
+                </button>
 
                 <button
                     type="button"
@@ -129,6 +141,60 @@
             </dl>
 
             <p class="mt-5 text-xs text-slate-400">Tertutup otomatis dalam beberapa detik.</p>
+        </div>
+    </div>
+    <div
+        id="modal-versi"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-versi-judul"
+        data-buka-awal="{{ $tampilPemilihVersi ? '1' : '0' }}"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4"
+    >
+        <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h2 id="modal-versi-judul" class="text-base font-semibold text-slate-900">Pilih versi KelasKita</h2>
+                    <p class="mt-1 text-sm text-slate-500">
+                        V2 memakai semua fitur terbaru. V1 versi lama tanpa fitur baru.
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    data-tutup-versi
+                    aria-label="Tutup"
+                    class="-mt-1 -mr-1 grid size-7 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <form method="POST" action="{{ route('versi.pilih') }}" class="mt-5 grid gap-3 sm:grid-cols-2">
+                @csrf
+                <button
+                    type="submit"
+                    name="versi"
+                    value="v1"
+                    class="rounded-xl border {{ $versi === 'v1' ? 'border-2 border-indigo-600 bg-indigo-50/60' : 'border-slate-200' }} p-4 text-left transition hover:border-indigo-400"
+                >
+                    <span class="block text-sm font-semibold text-slate-900">KelasKita V1</span>
+                    <span class="mt-1 block text-xs text-slate-500">Jadwal, tugas, dan mata kuliah saja.</span>
+                </button>
+                <button
+                    type="submit"
+                    name="versi"
+                    value="v2"
+                    class="rounded-xl border {{ $versi === 'v2' ? 'border-2 border-indigo-600 bg-indigo-50/60' : 'border-slate-200' }} p-4 text-left transition hover:border-indigo-400"
+                >
+                    <span class="flex items-center justify-between gap-2">
+                        <span class="text-sm font-semibold text-slate-900">KelasKita V2</span>
+                        <span class="rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold text-white">Default</span>
+                    </span>
+                    <span class="mt-1 block text-xs text-slate-500">Semua fitur: pengumuman, kelompok, mahasiswa, dan kas.</span>
+                </button>
+            </form>
+
+            <p class="mt-4 text-xs text-slate-400">Menutup otomatis dalam 6 detik. Bila tidak memilih, dipakai V2.</p>
         </div>
     </div>
 </body>

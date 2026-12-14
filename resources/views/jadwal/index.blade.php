@@ -16,7 +16,7 @@
         </a>
     </div>
 
-    @if ($pengumuman->isNotEmpty())
+    @if ($versi === 'v2' && $pengumuman->isNotEmpty())
         <section class="mb-8 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 sm:p-5">
             <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="text-sm font-semibold tracking-wide text-amber-800 uppercase">
