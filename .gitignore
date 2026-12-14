@@ -27,5 +27,7 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# dump percakapan lokal
+# dump percakapan dan arsip lokal
 freebuff-chat-*.md
+/.freebuff
+/Sesi Chat dan PanduanKelasKita.zip
