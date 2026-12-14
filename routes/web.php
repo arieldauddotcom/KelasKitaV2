@@ -3,6 +3,7 @@
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\PapanJadwalController;
+use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\TugasController;
 use Illuminate\Support\Facades\Route;
 

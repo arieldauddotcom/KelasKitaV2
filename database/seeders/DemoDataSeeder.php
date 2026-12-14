@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\MetodeKuliah;
 use App\Models\JadwalKuliah;
 use App\Models\MataKuliah;
+use App\Models\Pengumuman;
 use App\Models\Tugas;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
@@ -154,5 +155,23 @@ class DemoDataSeeder extends Seeder
 
             Tugas::create([...$entri, 'mata_kuliah_id' => $mataKuliahTugas->id]);
         }
+
+        Pengumuman::create([
+            'judul' => 'Kelas pengganti Jumat',
+            'isi' => "Kuliah Pemrograman Web Jumat pukul 15.00 dipindah ke Lab Multimedia.\nJangan lupa bawa laptop.",
+            'pinned' => true,
+        ]);
+
+        Pengumuman::create([
+            'judul' => 'Patungan cetak modul',
+            'isi' => 'Iuran cetak modul Rp 25.000 per orang, dibayar ke bendahara kelas paling lambat minggu ini.',
+            'pinned' => true,
+        ]);
+
+        Pengumuman::create([
+            'judul' => 'Jadwal kuis IF305',
+            'isi' => 'Kuis query lanjutan digeser ke pekan depan. Materi tetap sama.',
+            'pinned' => false,
+        ]);
     }
 }

@@ -16,6 +16,33 @@
         </a>
     </div>
 
+    @if ($pengumuman->isNotEmpty())
+        <section class="mb-8 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 sm:p-5">
+            <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                <h2 class="text-sm font-semibold tracking-wide text-amber-800 uppercase">
+                    Pengumuman Kelas
+                </h2>
+                <a href="{{ route('pengumuman.index') }}"
+                   class="text-xs font-medium text-amber-700 hover:underline">
+                    Semua pengumuman →
+                </a>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-3">
+                @foreach ($pengumuman as $info)
+                    <article class="rounded-xl border border-amber-200 bg-white p-3">
+                        <p class="text-[11px] font-semibold tracking-wide text-amber-600 uppercase">Dipin</p>
+                        <h3 class="mt-1 text-sm leading-snug font-semibold text-slate-900">{{ $info->judul }}</h3>
+                        <p class="mt-1 line-clamp-3 text-xs whitespace-pre-line text-slate-600">{{ $info->isi }}</p>
+                        <p class="mt-2 text-[11px] text-slate-400">
+                            {{ \App\Support\Tanggal::lengkap($info->created_at) }}
+                        </p>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     <div class="grid gap-8 lg:grid-cols-5">
         <section class="lg:col-span-3">
             <div class="mb-4 flex items-baseline justify-between gap-3">

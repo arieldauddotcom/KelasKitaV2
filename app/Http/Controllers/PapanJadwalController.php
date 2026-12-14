@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\JadwalKuliah;
 use App\Models\MataKuliah;
+use App\Models\Pengumuman;
 use App\Models\Tugas;
 use App\Support\GrupTugas;
 use App\Support\Tanggal;
@@ -52,6 +53,11 @@ class PapanJadwalController extends Controller
         return view('jadwal.index', [
             'hari' => $hari,
             'grupTugas' => $grupTugas,
+            'pengumuman' => Pengumuman::query()
+                ->where('pinned', true)
+                ->latest()
+                ->take(3)
+                ->get(),
             'zonaWaktu' => config('app.timezone'),
         ]);
     }

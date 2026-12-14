@@ -34,6 +34,11 @@
                         'bg-white text-slate-900 shadow-sm' => request()->is('mata-kuliah*'),
                         'text-slate-600 hover:text-slate-900' => ! request()->is('mata-kuliah*'),
                     ])>Mata Kuliah</a>
+                    <a href="{{ url('/pengumuman') }}" @class([
+                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
+                        'bg-white text-slate-900 shadow-sm' => request()->is('pengumuman*'),
+                        'text-slate-600 hover:text-slate-900' => ! request()->is('pengumuman*'),
+                    ])>Pengumuman</a>
                     <a href="{{ url('/mahasiswa') }}" @class([
                         'rounded-lg px-2.5 py-1.5 transition sm:px-3',
                         'bg-white text-slate-900 shadow-sm' => request()->is('mahasiswa*'),
