@@ -252,6 +252,17 @@ Buka `http://localhost:8000`.
 
 > Data demo di `database/seeders/DemoDataSeeder.php` memakai tanggal relatif terhadap hari ini, jadi jadwal dan tugasnya selalu terlihat "dekat". IF305 sengaja dibuat team teaching (dua dosen) sebagai contoh pemilihan dosen per sesi. `MahasiswaSeeder` mengisi 22 mahasiswa agar generator kelompok di V2 langsung bisa dicoba.
 
+## Deploy
+
+| Tujuan | Cara | Panduan |
+| --- | --- | --- |
+| Homeserver | pasang manual: `composer install --no-dev`, `npm run build`, docroot ke `public/` | [`docs/deploy.md`](docs/deploy.md) Bab 2 |
+| InfinityFree (cadangan) | paket siap unggah: `bash docs/paket-infinityfree.sh` | [`docs/deploy.md`](docs/deploy.md) Bab 1 |
+
+Paket InfinityFree sudah memuat `vendor/` produksi, hasil `npm run build`, `.env` dengan `APP_KEY` baru, dan `install.php` sekali pakai untuk menjalankan migrasi tanpa SSH. Hasilnya `deploy-infinityfree/` dan `KelasKita-infinityfree.zip`; isi folder itu diunggah ke `htdocs`.
+
+Hosting ini hanya punya MySQL, jadi `DB_CONNECTION=mysql`. Sesi, cache, dan queue memakai file atau `sync` karena tidak ada cron dan queue worker.
+
 ## Halaman
 
 | URL | Isi |
