@@ -2,9 +2,11 @@
 
 - **Nama:** MOHAMAD NAZRIL R. DAUD
 - **NIM:** 531424083
-- **Kelas:** D
+- **Kelas:** D (Sistem Informasi)
+- **Fokus Sesi Ini:** Pengerjaan UTS — Pengujian *Black-Box Testing* (Analisis Nilai Batas) dan Penyusunan Laporan
+- **Sesi Upgrade Aplikasi (V1 ke V2):** Tercatat pada berkas terpisah `freebuff-chat-2026-12-14T08-04-49.432Z.md` di root repositori
 - **Aplikasi:** KelasKita V2 (`https://github.com/arieldauddotcom/KelasKitaV2`)
-- **Tanggal Sesi:** 15 Desember 2026 (WITA)
+- **Tanggal Sesi:** 15–17 Desember 2026 (WITA)
 - **Catatan Keamanan:** Seluruh kata sandi, kredensial basis data lokal, dan token akses telah disamarkan (`[DISAMARKAN]`) sesuai ketentuan UTS.
 
 ---
@@ -71,12 +73,31 @@
   - `docs/bukti-uts-bva/02-bb02-pin-ke-3.png`: hasil `BB-02`, banner hijau `"Pengumuman dipin ke atas."`, total 3 kartu berlabel `Dipin` → **Lulus**.
   - `docs/bukti-uts-bva/03-bb03-pin-ke-4-ditolak.png`: hasil `BB-03`, banner merah `"Maksimal 3 pengumuman yang bisa dipin. Lepas pin salah satu dulu."`, total tetap 3 kartu berlabel `Dipin` → **Lulus**.
   - `docs/bukti-uts-bva/04-verifikasi-beranda-v2.png`: verifikasi halaman Beranda V2 (`/`) menampilkan tepat 3 pengumuman yang dipin pada panel `PENGUMUMAN KELAS`.
+- Menghentikan server uji lokal dan menghapus berkas basis data uji sementara setelah seluruh bukti diverifikasi.
 
 ---
 
-### 4. Penyusunan dan Verifikasi Laporan PDF UTS
+### 4. Penyusunan Laporan Awal & Pembuatan Laporan Google Docs Sesuai Gaya Laporan Sebelumnya
 
-- Menyusun naskah laporan mengikuti 4 struktur wajib UTS pada `docs/laporan-uts-bva.md`, templat `docs/template-uts.html`, gaya cetak `docs/uts-bva.css`, dan skrip `docs/build-uts-bva.sh`.
-- Membangun berkas PDF akhir `Laporan-UTS-BlackBox-BVA-KelasKitaV2.pdf` menggunakan Pandoc dan Google Chrome headless.
-- Memeriksa setiap halaman PDF secara visual (menggunakan `pdftoppm`) untuk memastikan tata letak, tabel, gambar bukti, dan nomor halaman tampil rapi tanpa pemotongan.
-- Menghentikan server uji lokal dan menghapus berkas SQLite sementara setelah seluruh pengujian selesai.
+> oke nice. sekarang saya mau laporannya masukkan ke google docs dan format gayanya seperti laporan pada umumnya anda bisa lihat gaya gaya format laporan sebelumnya di google docx saya
+
+**Tindakan Asisten:**
+- Memeriksa dokumen laporan sebelumnya di Google Drive mahasiswa (`LAPORAN SISTEM PENDUKUNG KEPUTUSAN`, format Universitas Negeri Gorontalo dengan font *Times New Roman*, cover rata tengah beserta logo resmi UNG, margin A4, dan tabel berheader biru lembut).
+- Membuat dokumen Google Docs baru berjudul `LAPORAN UTS IPPL - Black-Box Testing Analisis Nilai Batas (KelasKita V2)`, menyusun seluruh 4 bagian wajib UTS dan Lampiran, mengunggah logo UNG serta 5 gambar bukti uji, dan menyesuaikan spasi sehingga dokumen tersusun rapi dalam 10 halaman utuh tanpa tabel terpecah.
+
+---
+
+### 5. Penyempurnaan Struktur Bernomor, Audit Tautan, dan Pemisahan Sesi Chat
+
+> coba liat sekarang di google docx. saya mau tidak perlu pakai bab karena hanya 10 halaman, tapi apakah di petunjuk harus pakai bab?
+>
+> crosscheck audit verifikasi kembali apakah sudah sesuai instruksi panduan dari dosen
+>
+> iya dan sesi chat pengerjaan uts juga di duplicate ke root juga tulis sesi chat fokus laporan untuk sesi upgrade aplikasinya yang freebuff itu
+
+**Tindakan Asisten:**
+- Mengganti judul `BAB I`–`BAB IV` menjadi penomoran bagian sesuai petunjuk UTS (`1. Identitas dan Aplikasi`, `2. Fitur dan Aturan Batas`, `3. Tabel Kasus Uji`, `4. Bukti dan Kesimpulan`, serta `Lampiran: Sesi Chat Penggunaan LLM`), membersihkan tab/spasi nyasar, serta menyeragamkan font cover menjadi *Times New Roman*.
+- Melakukan audit silang terhadap soal UTS dan panduan praktik dosen, memperbarui tabel Lampiran (`Tabel L.1`) agar membedakan dengan jelas:
+  - **Sesi Chat Fokus Laporan & Pengujian UTS (Black-Box BVA):** `sesi-chat-uts-bva.md` (diduplikasi ke root repositori dan di `docs/sesi-chat-uts-bva.md`).
+  - **Sesi Chat Upgrade Aplikasi (V1 ke V2 — Freebuff):** `freebuff-chat-2026-12-14T08-04-49.432Z.md`.
+- Menjalankan verifikasi ekspor PDF dan pemeriksaan kode status HTTP pada seluruh tautan GitHub di Lampiran.
