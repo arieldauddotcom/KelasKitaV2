@@ -98,6 +98,6 @@
 **Tindakan Asisten:**
 - Mengganti judul `BAB I`–`BAB IV` menjadi penomoran bagian sesuai petunjuk UTS (`1. Identitas dan Aplikasi`, `2. Fitur dan Aturan Batas`, `3. Tabel Kasus Uji`, `4. Bukti dan Kesimpulan`, serta `Lampiran: Sesi Chat Penggunaan LLM`), membersihkan tab/spasi nyasar, serta menyeragamkan font cover menjadi *Times New Roman*.
 - Melakukan audit silang terhadap soal UTS dan panduan praktik dosen, memperbarui tabel Lampiran (`Tabel L.1`) agar membedakan dengan jelas:
-  - **Sesi Chat Fokus Laporan & Pengujian UTS (Black-Box BVA):** `sesi-chat-uts-bva.md` (diduplikasi ke root repositori dan di `docs/sesi-chat-uts-bva.md`).
+  - **Sesi Chat Fokus Laporan & Pengujian UTS (Black-Box BVA):** `sesi-pengujianBlackbox.md` (diduplikasi ke root repositori dan di `docs/sesi-pengujianBlackbox.md`).
   - **Sesi Chat Upgrade Aplikasi (V1 ke V2 — Freebuff):** `freebuff-chat-2026-12-14T08-04-49.432Z.md`.
 - Menjalankan verifikasi ekspor PDF dan pemeriksaan kode status HTTP pada seluruh tautan GitHub di Lampiran.
