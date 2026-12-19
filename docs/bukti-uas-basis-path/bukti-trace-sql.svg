@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 561" width="780" height="561" font-family="Menlo, Consolas, 'SF Mono', monospace">
+<rect x="0" y="0" width="780" height="561" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+<rect x="0" y="0" width="780" height="32" rx="9" fill="#1e293b"/>
+<rect x="0" y="22" width="780" height="10" fill="#1e293b"/>
+<circle cx="18" cy="16" r="5" fill="#ef4444"/>
+<circle cx="35" cy="16" r="5" fill="#f59e0b"/>
+<circle cx="52" cy="16" r="5" fill="#22c55e"/>
+<text x="390.0" y="20" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" fill="#cbd5e1" text-anchor="middle">Jejak Query SQL Aktual per Jalur Eksekusi · PengumumanController::pin()</text>
+<text x="16" y="54" font-size="10.5" font-weight="700" fill="#38bdf8">$ DB_CONNECTION=sqlite DB_DATABASE=:memory: php [trace PengumumanController::pin()]</text>
+<text x="16" y="77.1" font-size="9.8" font-weight="700" fill="#fbbf24" xml:space="preserve">=== WB-P1 ===</text>
+<text x="16" y="93.6" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">Input: target.pinned=false, total_dipin_awal=3</text>
+<text x="16" y="110.1" font-size="9.8" font-weight="400" fill="#4ade80" xml:space="preserve">Output: flash=gagal(&quot;Maksimal 3 pengumuman yang bisa dipin. Lepas pin salah satu dulu.&quot;)</text>
+<text x="16" y="126.6" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">State akhir: target.pinned=false, total_dipin_akhir=3</text>
+<text x="16" y="143.1" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">SQL Queries (1):</text>
+<text x="16" y="159.6" font-size="9.8" font-weight="400" fill="#93c5fd" xml:space="preserve">  1. select count(*) as &quot;aggregate&quot; from &quot;pengumuman&quot; where &quot;pinned&quot; = ?  [bindings: [true]]</text>
+<text x="16" y="176.1" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve"></text>
+<text x="16" y="192.6" font-size="9.8" font-weight="700" fill="#fbbf24" xml:space="preserve">=== WB-P2 ===</text>
+<text x="16" y="209.1" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">Input: target.pinned=false, total_dipin_awal=2</text>
+<text x="16" y="225.6" font-size="9.8" font-weight="400" fill="#4ade80" xml:space="preserve">Output: flash=sukses(&quot;Pengumuman dipin ke atas.&quot;)</text>
+<text x="16" y="242.1" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">State akhir: target.pinned=true, total_dipin_akhir=3</text>
+<text x="16" y="258.6" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">SQL Queries (2):</text>
+<text x="16" y="275.1" font-size="9.8" font-weight="400" fill="#93c5fd" xml:space="preserve">  1. select count(*) as &quot;aggregate&quot; from &quot;pengumuman&quot; where &quot;pinned&quot; = ?  [bindings: [true]]</text>
+<text x="16" y="291.6" font-size="9.8" font-weight="400" fill="#93c5fd" xml:space="preserve">  2. update &quot;pengumuman&quot; set &quot;pinned&quot; = ?, &quot;updated_at&quot; = ? where &quot;id&quot; = ?  [bindings: [true,&quot;2026-12-15 02:00:36&quot;,7]]</text>
+<text x="16" y="308.1" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve"></text>
+<text x="16" y="324.6" font-size="9.8" font-weight="700" fill="#fbbf24" xml:space="preserve">=== WB-P3 ===</text>
+<text x="16" y="341.1" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">Input: target.pinned=true, total_dipin_awal=1</text>
+<text x="16" y="357.6" font-size="9.8" font-weight="400" fill="#4ade80" xml:space="preserve">Output: flash=sukses(&quot;Pin pengumuman dilepas.&quot;)</text>
+<text x="16" y="374.1" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">State akhir: target.pinned=false, total_dipin_akhir=0</text>
+<text x="16" y="390.6" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">SQL Queries (1):</text>
+<text x="16" y="407.1" font-size="9.8" font-weight="400" fill="#93c5fd" xml:space="preserve">  1. update &quot;pengumuman&quot; set &quot;pinned&quot; = ?, &quot;updated_at&quot; = ? where &quot;id&quot; = ?  [bindings: [false,&quot;2026-12-15 02:00:36&quot;,8]]</text>
+<text x="16" y="423.6" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve"></text>
+<text x="16" y="440.1" font-size="9.8" font-weight="700" fill="#fbbf24" xml:space="preserve">=== WB-P3b ===</text>
+<text x="16" y="456.6" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">Input: target.pinned=true, total_dipin_awal=3</text>
+<text x="16" y="473.1" font-size="9.8" font-weight="400" fill="#4ade80" xml:space="preserve">Output: flash=sukses(&quot;Pin pengumuman dilepas.&quot;)</text>
+<text x="16" y="489.6" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">State akhir: target.pinned=false, total_dipin_akhir=2</text>
+<text x="16" y="506.1" font-size="9.8" font-weight="400" fill="#e2e8f0" xml:space="preserve">SQL Queries (1):</text>
+<text x="16" y="522.6" font-size="9.8" font-weight="400" fill="#93c5fd" xml:space="preserve">  1. update &quot;pengumuman&quot; set &quot;pinned&quot; = ?, &quot;updated_at&quot; = ? where &quot;id&quot; = ?  [bindings: [false,&quot;2026-12-15 02:00:36&quot;,9]]</text>
+</svg>

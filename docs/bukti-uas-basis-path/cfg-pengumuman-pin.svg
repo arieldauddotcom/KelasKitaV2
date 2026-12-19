@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 700" width="770" height="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-ya" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-tidak" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="770" height="700" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header bar -->
+  <rect x="0" y="0" width="770" height="40" rx="10" fill="#eef2ff"/>
+  <rect x="0" y="28" width="770" height="12" fill="#eef2ff"/>
+  <line x1="0" y1="40" x2="770" y2="40" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="20" y="25" font-size="12.5" font-weight="700" fill="#312e81">Control Flow Graph (CFG) · PengumumanController::pin(Pengumuman $pengumuman)</text>
+  <text x="750" y="25" font-size="11" font-weight="600" fill="#4338ca" text-anchor="end">N = 9 · E = 11 · P = 3 · V(G) = 4</text>
+
+  <!-- EDGES (e1..e11) -->
+  <!-- e1: 1 -> 2 -->
+  <path d="M 370 92 L 370 119" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="380" y="110" font-size="10.5" font-weight="600" fill="#475569">e1</text>
+
+  <!-- e2: 2 (D1=Ya) -> 3 (D2) -->
+  <path d="M 245 162 L 210 162 L 210 227" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-ya)"/>
+  <rect x="150" y="148" width="54" height="19" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="177" y="161" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">Ya (e2)</text>
+
+  <!-- e3: 2 (D1=Tidak, short-circuit) -> 5 (A1) -->
+  <path d="M 495 162 L 560 162 L 560 335" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-tidak)"/>
+  <rect x="506" y="140" width="128" height="20" rx="9" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="570" y="153.5" font-size="9.8" font-weight="700" fill="#92400e" text-anchor="middle">Tidak (e3 · short-circuit)</text>
+
+  <!-- e4: 3 (D2=Ya) -> 4 (R1) -->
+  <path d="M 80 272 L 62 272 L 62 365" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-ya)"/>
+  <rect x="14" y="297" width="54" height="19" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="41" y="310" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">Ya (e4)</text>
+
+  <!-- e5: 3 (D2=Tidak) -> 5 (A1) -->
+  <path d="M 340 272 L 420 272 L 420 335" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-tidak)"/>
+  <rect x="348" y="248" width="74" height="19" rx="9" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="385" y="261" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">Tidak (e5)</text>
+
+  <!-- e6: 4 (R1) -> 9 (Keluar) -->
+  <path d="M 110 426 L 110 622 L 302 622" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="119" y="535" font-size="10.5" font-weight="600" fill="#475569">e6</text>
+
+  <!-- e7: 5 (A1) -> 6 (D3) -->
+  <path d="M 480 392 L 480 422" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="490" y="412" font-size="10.5" font-weight="600" fill="#475569">e7</text>
+
+  <!-- e8: 6 (D3=Ya) -> 7 (R2) -->
+  <path d="M 355 462 L 330 462 L 330 520" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-ya)"/>
+  <rect x="272" y="449" width="54" height="19" rx="9" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="299" y="462" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">Ya (e8)</text>
+
+  <!-- e9: 6 (D3=Tidak) -> 8 (R3) -->
+  <path d="M 605 462 L 630 462 L 630 520" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-tidak)"/>
+  <rect x="635" y="449" width="74" height="19" rx="9" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="672" y="462" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">Tidak (e9)</text>
+
+  <!-- e10: 7 (R2) -> 9 (Keluar) -->
+  <path d="M 380 574 L 380 601" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="390" y="592" font-size="10.5" font-weight="600" fill="#475569">e10</text>
+
+  <!-- e11: 8 (R3) -> 9 (Keluar) -->
+  <path d="M 630 574 L 630 622 L 458 622" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="640" y="606" font-size="10.5" font-weight="600" fill="#475569">e11</text>
+
+  <!-- NODES (1..9) -->
+
+  <!-- Node 1: Masuk -->
+  <g filter="url(#shadow)">
+    <rect x="292" y="56" width="156" height="36" rx="18" fill="#312e81"/>
+    <text x="370" y="78.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1 · Masuk pin()</text>
+  </g>
+
+  <!-- Node 2: D1 -->
+  <g filter="url(#shadow)">
+    <polygon points="370,121 495,162 370,203 245,162" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="370" y="156" font-size="11.5" font-weight="700" fill="#312e81" text-anchor="middle">2 · D1 (baris 39)</text>
+    <text x="370" y="172" font-size="10.5" font-family="Menlo, Consolas, monospace" fill="#1e1b4b" text-anchor="middle">! $pengumuman-&gt;pinned</text>
+  </g>
+
+  <!-- Node 3: D2 -->
+  <g filter="url(#shadow)">
+    <polygon points="210,229 340,272 210,315 80,272" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="210" y="266" font-size="11.5" font-weight="700" fill="#312e81" text-anchor="middle">3 · D2 (baris 40)</text>
+    <text x="210" y="282" font-size="10.2" font-family="Menlo, Consolas, monospace" fill="#1e1b4b" text-anchor="middle">count(pinned) &gt;= 3</text>
+  </g>
+
+  <!-- Node 4: R1 -->
+  <g filter="url(#shadow)">
+    <rect x="18" y="368" width="184" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="110" y="388" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">4 · R1 (baris 41)</text>
+    <text x="110" y="403" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#7f1d1d" text-anchor="middle">return back()-&gt;with('gagal',</text>
+    <text x="110" y="416" font-size="9.2" fill="#7f1d1d" text-anchor="middle">"Maksimal 3 pengumuman...")</text>
+  </g>
+
+  <!-- Node 5: A1 -->
+  <g filter="url(#shadow)">
+    <rect x="342" y="338" width="276" height="54" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+    <text x="480" y="359" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">5 · A1 (baris 44)</text>
+    <text x="480" y="376" font-size="10" font-family="Menlo, Consolas, monospace" fill="#334155" text-anchor="middle">$pengumuman-&gt;update(['pinned' =&gt; !pinned])</text>
+  </g>
+
+  <!-- Node 6: D3 -->
+  <g filter="url(#shadow)">
+    <polygon points="480,424 605,462 480,500 355,462" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <text x="480" y="457" font-size="11.5" font-weight="700" fill="#312e81" text-anchor="middle">6 · D3 (baris 48 · ternary)</text>
+    <text x="480" y="473" font-size="10.5" font-family="Menlo, Consolas, monospace" fill="#1e1b4b" text-anchor="middle">$pengumuman-&gt;pinned</text>
+  </g>
+
+  <!-- Node 7: R2 -->
+  <g filter="url(#shadow)">
+    <rect x="220" y="522" width="220" height="52" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="330" y="542" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">7 · R2 (baris 46–49)</text>
+    <text x="330" y="559" font-size="9.6" fill="#14532d" text-anchor="middle">sukses: "Pengumuman dipin ke atas."</text>
+  </g>
+
+  <!-- Node 8: R3 -->
+  <g filter="url(#shadow)">
+    <rect x="520" y="522" width="220" height="52" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="630" y="542" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">8 · R3 (baris 46–49)</text>
+    <text x="630" y="559" font-size="9.6" fill="#14532d" text-anchor="middle">sukses: "Pin pengumuman dilepas."</text>
+  </g>
+
+  <!-- Node 9: Keluar -->
+  <g filter="url(#shadow)">
+    <rect x="305" y="604" width="150" height="36" rx="18" fill="#312e81"/>
+    <text x="380" y="626.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">9 · Keluar</text>
+  </g>
+
+  <!-- Legend footer -->
+  <line x1="20" y1="656" x2="750" y2="656" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="667" width="14" height="14" rx="7" fill="#312e81"/>
+  <text x="44" y="678" font-size="10" fill="#334155">Masuk / Keluar (1, 9)</text>
+
+  <polygon points="175,666 184,674 175,682 166,674" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="190" y="678" font-size="10" fill="#334155">Keputusan biner (D1–D3)</text>
+
+  <rect x="330" y="667" width="14" height="14" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="350" y="678" font-size="10" fill="#334155">Aksi update (A1)</text>
+
+  <rect x="454" y="667" width="14" height="14" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="474" y="678" font-size="10" fill="#334155">Return sukses (R2, R3)</text>
+
+  <rect x="610" y="667" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="630" y="678" font-size="10" fill="#334155">Return gagal (R1)</text>
+</svg>

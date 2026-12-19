@@ -1,0 +1,29 @@
+=== WB-P1 ===
+Input: target.pinned=false, total_dipin_awal=3
+Output: flash=gagal("Maksimal 3 pengumuman yang bisa dipin. Lepas pin salah satu dulu.")
+State akhir: target.pinned=false, total_dipin_akhir=3
+SQL Queries (1):
+  1. select count(*) as "aggregate" from "pengumuman" where "pinned" = ?  [bindings: [true]]
+
+=== WB-P2 ===
+Input: target.pinned=false, total_dipin_awal=2
+Output: flash=sukses("Pengumuman dipin ke atas.")
+State akhir: target.pinned=true, total_dipin_akhir=3
+SQL Queries (2):
+  1. select count(*) as "aggregate" from "pengumuman" where "pinned" = ?  [bindings: [true]]
+  2. update "pengumuman" set "pinned" = ?, "updated_at" = ? where "id" = ?  [bindings: [true,"2026-12-15 02:00:36",7]]
+
+=== WB-P3 ===
+Input: target.pinned=true, total_dipin_awal=1
+Output: flash=sukses("Pin pengumuman dilepas.")
+State akhir: target.pinned=false, total_dipin_akhir=0
+SQL Queries (1):
+  1. update "pengumuman" set "pinned" = ?, "updated_at" = ? where "id" = ?  [bindings: [false,"2026-12-15 02:00:36",8]]
+
+=== WB-P3b ===
+Input: target.pinned=true, total_dipin_awal=3
+Output: flash=sukses("Pin pengumuman dilepas.")
+State akhir: target.pinned=false, total_dipin_akhir=2
+SQL Queries (1):
+  1. update "pengumuman" set "pinned" = ?, "updated_at" = ? where "id" = ?  [bindings: [false,"2026-12-15 02:00:36",9]]
+

@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784 896" width="784" height="896" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#cbd5e1"/></marker>
+  <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#4f46e5"/></marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#16a34a"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#0284c7"/></marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#dc2626"/></marker>
+</defs>
+<rect x="0" y="0" width="784" height="896" fill="#ffffff"/>
+<g transform="translate(16,16)">
+<rect x="0" y="0" width="368" height="424" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="0" y="0" width="368" height="46" rx="10" fill="#f8fafc"/>
+<rect x="0" y="34" width="368" height="12" fill="#f8fafc"/>
+<line x1="0" y1="46" x2="368" y2="46" stroke="#e2e8f0" stroke-width="1"/>
+<text x="12" y="19" font-size="11.2" font-weight="700" fill="#1e1b4b">WB-P1 · 1 → 2 → 3 → 4 → 9</text>
+<text x="12" y="36" font-size="9.2" fill="#475569">D1=Ya, D2=Ya · Kuota penuh (ditolak)</text>
+<rect x="306" y="11" width="52" height="20" rx="10" fill="#dcfce7"/>
+<text x="332.0" y="24.5" font-size="8.8" font-weight="700" fill="#166534" text-anchor="middle">LULUS</text>
+<g transform="translate(14, 48)">
+<path d="M 165 48 L 165 67" fill="none" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arr-indigo)"/>
+<path d="M 131 84 L 92 84 L 92 119" fill="none" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arr-indigo)"/>
+<text x="105" y="79" font-size="8.5" font-weight="700" fill="#4f46e5" text-anchor="middle">Ya</text>
+<path d="M 199 84 L 240 84 L 240 162" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="260" y="118" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Tidak</text>
+<path d="M 58 136 L 48 136 L 48 181" fill="none" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arr-indigo)"/>
+<text x="32" y="155" font-size="8.5" font-weight="700" fill="#4f46e5" text-anchor="middle">Ya</text>
+<path d="M 126 136 L 190 136 L 190 162" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="158" y="131" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Tidak</text>
+<path d="M 48 211 L 48 322 L 122 322" fill="none" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arr-indigo)"/>
+<path d="M 215 191 L 215 209" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<path d="M 181 226 L 148 226 L 148 259" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="156" y="221" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Ya</text>
+<path d="M 249 226 L 282 226 L 282 259" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="276" y="221" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Tidak</text>
+<path d="M 165 289 L 165 308" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<path d="M 282 289 L 282 322 L 208 322" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<rect x="123" y="20" width="84" height="28" rx="14" fill="#4f46e5" stroke="#4f46e5" stroke-width="2"/>
+<text x="165" y="37.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">1 Masuk</text>
+<polygon points="165,67 199,84 165,101 131,84" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="165" y="87.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">2 D1</text>
+<polygon points="92,119 126,136 92,153 58,136" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="92" y="139.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">3 D2</text>
+<rect x="14" y="182" width="68" height="28" rx="6" fill="#fef2f2" stroke="#4f46e5" stroke-width="2"/>
+<text x="48" y="199.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">4 R1</text>
+<rect x="181" y="162" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="215" y="179.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">5 A1</text>
+<polygon points="215,209 249,226 215,243 181,226" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="215" y="229.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">6 D3</text>
+<rect x="114" y="260" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="148" y="277.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">7 R2</text>
+<rect x="248" y="260" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="282" y="277.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">8 R3</text>
+<rect x="123" y="308" width="84" height="28" rx="14" fill="#4f46e5" stroke="#4f46e5" stroke-width="2"/>
+<text x="165" y="325.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">9 Keluar</text>
+</g>
+<line x1="12" y1="394" x2="356" y2="394" stroke="#e2e8f0" stroke-width="1"/>
+<text x="184.0" y="413" font-size="9.3" font-weight="600" fill="#334155" text-anchor="middle">Sisi baru: e1, e2, e4, e6 (4/11 · 36,36%)</text>
+</g>
+<g transform="translate(400,16)">
+<rect x="0" y="0" width="368" height="424" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="0" y="0" width="368" height="46" rx="10" fill="#f8fafc"/>
+<rect x="0" y="34" width="368" height="12" fill="#f8fafc"/>
+<line x1="0" y1="46" x2="368" y2="46" stroke="#e2e8f0" stroke-width="1"/>
+<text x="12" y="19" font-size="11.2" font-weight="700" fill="#1e1b4b">WB-P2 · 1 → 2 → 3 → 5 → 6 → 7 → 9</text>
+<text x="12" y="36" font-size="9.2" fill="#475569">D1=Ya, D2=Tidak, D3=Ya · Pin diterima</text>
+<rect x="306" y="11" width="52" height="20" rx="10" fill="#dcfce7"/>
+<text x="332.0" y="24.5" font-size="8.8" font-weight="700" fill="#166534" text-anchor="middle">LULUS</text>
+<g transform="translate(14, 48)">
+<path d="M 165 48 L 165 67" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<path d="M 131 84 L 92 84 L 92 119" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<text x="105" y="79" font-size="8.5" font-weight="700" fill="#16a34a" text-anchor="middle">Ya</text>
+<path d="M 199 84 L 240 84 L 240 162" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="260" y="118" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Tidak</text>
+<path d="M 58 136 L 48 136 L 48 181" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="32" y="155" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Ya</text>
+<path d="M 126 136 L 190 136 L 190 162" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<text x="158" y="131" font-size="8.5" font-weight="700" fill="#16a34a" text-anchor="middle">Tidak</text>
+<path d="M 48 211 L 48 322 L 122 322" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<path d="M 215 191 L 215 209" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<path d="M 181 226 L 148 226 L 148 259" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<text x="156" y="221" font-size="8.5" font-weight="700" fill="#16a34a" text-anchor="middle">Ya</text>
+<path d="M 249 226 L 282 226 L 282 259" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="276" y="221" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Tidak</text>
+<path d="M 165 289 L 165 308" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<path d="M 282 289 L 282 322 L 208 322" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<rect x="123" y="20" width="84" height="28" rx="14" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<text x="165" y="37.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">1 Masuk</text>
+<polygon points="165,67 199,84 165,101 131,84" fill="#eef2ff" stroke="#16a34a" stroke-width="2"/>
+<text x="165" y="87.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">2 D1</text>
+<polygon points="92,119 126,136 92,153 58,136" fill="#eef2ff" stroke="#16a34a" stroke-width="2"/>
+<text x="92" y="139.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">3 D2</text>
+<rect x="14" y="182" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="199.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">4 R1</text>
+<rect x="181" y="162" width="68" height="28" rx="6" fill="#eef2ff" stroke="#16a34a" stroke-width="2"/>
+<text x="215" y="179.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">5 A1</text>
+<polygon points="215,209 249,226 215,243 181,226" fill="#eef2ff" stroke="#16a34a" stroke-width="2"/>
+<text x="215" y="229.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">6 D3</text>
+<rect x="114" y="260" width="68" height="28" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="148" y="277.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">7 R2</text>
+<rect x="248" y="260" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="282" y="277.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">8 R3</text>
+<rect x="123" y="308" width="84" height="28" rx="14" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<text x="165" y="325.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">9 Keluar</text>
+</g>
+<line x1="12" y1="394" x2="356" y2="394" stroke="#e2e8f0" stroke-width="1"/>
+<text x="184.0" y="413" font-size="9.3" font-weight="600" fill="#334155" text-anchor="middle">Sisi baru: e5, e7, e8, e10 (+4 → 8/11 · 72,73%)</text>
+</g>
+<g transform="translate(16,456)">
+<rect x="0" y="0" width="368" height="424" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="0" y="0" width="368" height="46" rx="10" fill="#f8fafc"/>
+<rect x="0" y="34" width="368" height="12" fill="#f8fafc"/>
+<line x1="0" y1="46" x2="368" y2="46" stroke="#e2e8f0" stroke-width="1"/>
+<text x="12" y="19" font-size="11.2" font-weight="700" fill="#1e1b4b">WB-P3 · 1 → 2 → 5 → 6 → 8 → 9</text>
+<text x="12" y="36" font-size="9.2" fill="#475569">D1=Tidak (short-circuit), D3=Tidak · Lepas pin</text>
+<rect x="306" y="11" width="52" height="20" rx="10" fill="#dcfce7"/>
+<text x="332.0" y="24.5" font-size="8.8" font-weight="700" fill="#166534" text-anchor="middle">LULUS</text>
+<g transform="translate(14, 48)">
+<path d="M 165 48 L 165 67" fill="none" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<path d="M 131 84 L 92 84 L 92 119" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="105" y="79" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Ya</text>
+<path d="M 199 84 L 240 84 L 240 162" fill="none" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<text x="260" y="118" font-size="8.5" font-weight="700" fill="#0284c7" text-anchor="middle">Tidak</text>
+<path d="M 58 136 L 48 136 L 48 181" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="32" y="155" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Ya</text>
+<path d="M 126 136 L 190 136 L 190 162" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="158" y="131" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Tidak</text>
+<path d="M 48 211 L 48 322 L 122 322" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<path d="M 215 191 L 215 209" fill="none" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<path d="M 181 226 L 148 226 L 148 259" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="156" y="221" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Ya</text>
+<path d="M 249 226 L 282 226 L 282 259" fill="none" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<text x="276" y="221" font-size="8.5" font-weight="700" fill="#0284c7" text-anchor="middle">Tidak</text>
+<path d="M 165 289 L 165 308" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<path d="M 282 289 L 282 322 L 208 322" fill="none" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<rect x="123" y="20" width="84" height="28" rx="14" fill="#0284c7" stroke="#0284c7" stroke-width="2"/>
+<text x="165" y="37.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">1 Masuk</text>
+<polygon points="165,67 199,84 165,101 131,84" fill="#eef2ff" stroke="#0284c7" stroke-width="2"/>
+<text x="165" y="87.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">2 D1</text>
+<polygon points="92,119 126,136 92,153 58,136" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="92" y="139.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">3 D2</text>
+<rect x="14" y="182" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="199.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">4 R1</text>
+<rect x="181" y="162" width="68" height="28" rx="6" fill="#eef2ff" stroke="#0284c7" stroke-width="2"/>
+<text x="215" y="179.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">5 A1</text>
+<polygon points="215,209 249,226 215,243 181,226" fill="#eef2ff" stroke="#0284c7" stroke-width="2"/>
+<text x="215" y="229.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">6 D3</text>
+<rect x="114" y="260" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="148" y="277.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">7 R2</text>
+<rect x="248" y="260" width="68" height="28" rx="6" fill="#f0fdf4" stroke="#0284c7" stroke-width="2"/>
+<text x="282" y="277.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">8 R3</text>
+<rect x="123" y="308" width="84" height="28" rx="14" fill="#0284c7" stroke="#0284c7" stroke-width="2"/>
+<text x="165" y="325.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">9 Keluar</text>
+</g>
+<line x1="12" y1="394" x2="356" y2="394" stroke="#e2e8f0" stroke-width="1"/>
+<text x="184.0" y="413" font-size="9.3" font-weight="600" fill="#334155" text-anchor="middle">Sisi baru: e3, e9, e11 (+3 → 11/11 · 100%)</text>
+</g>
+<g transform="translate(400,456)">
+<rect x="0" y="0" width="368" height="424" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="0" y="0" width="368" height="46" rx="10" fill="#f8fafc"/>
+<rect x="0" y="34" width="368" height="12" fill="#f8fafc"/>
+<line x1="0" y1="46" x2="368" y2="46" stroke="#e2e8f0" stroke-width="1"/>
+<text x="12" y="19" font-size="11.2" font-weight="700" fill="#1e1b4b">WB-P4 · 1 → 2 → 5 → 6 → 7 → 9</text>
+<text x="12" y="36" font-size="9.2" fill="#475569">D1=Tidak → A1 flip false → D3=Ya mustahil</text>
+<rect x="290" y="11" width="68" height="20" rx="10" fill="#fee2e2"/>
+<text x="324.0" y="24.5" font-size="8.8" font-weight="700" fill="#991b1b" text-anchor="middle">INFEASIBLE</text>
+<g transform="translate(14, 48)">
+<path d="M 165 48 L 165 67" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+<path d="M 131 84 L 92 84 L 92 119" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="105" y="79" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Ya</text>
+<path d="M 199 84 L 240 84 L 240 162" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+<text x="260" y="118" font-size="8.5" font-weight="700" fill="#dc2626" text-anchor="middle">Tidak</text>
+<path d="M 58 136 L 48 136 L 48 181" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="32" y="155" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Ya</text>
+<path d="M 126 136 L 190 136 L 190 162" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="158" y="131" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Tidak</text>
+<path d="M 48 211 L 48 322 L 122 322" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<path d="M 215 191 L 215 209" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+<path d="M 181 226 L 148 226 L 148 259" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+<text x="156" y="221" font-size="8.5" font-weight="700" fill="#dc2626" text-anchor="middle">Ya</text>
+<circle cx="155" cy="238" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="155" y="241.5" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">✕</text>
+<path d="M 249 226 L 282 226 L 282 259" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="276" y="221" font-size="8.5" font-weight="500" fill="#94a3b8" text-anchor="middle">Tidak</text>
+<path d="M 165 289 L 165 308" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<path d="M 282 289 L 282 322 L 208 322" fill="none" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<rect x="123" y="20" width="84" height="28" rx="14" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<text x="165" y="37.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">1 Masuk</text>
+<polygon points="165,67 199,84 165,101 131,84" fill="#eef2ff" stroke="#dc2626" stroke-width="2"/>
+<text x="165" y="87.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">2 D1</text>
+<polygon points="92,119 126,136 92,153 58,136" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="92" y="139.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">3 D2</text>
+<rect x="14" y="182" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="199.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">4 R1</text>
+<rect x="181" y="162" width="68" height="28" rx="6" fill="#eef2ff" stroke="#dc2626" stroke-width="2"/>
+<text x="215" y="179.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">5 A1</text>
+<polygon points="215,209 249,226 215,243 181,226" fill="#eef2ff" stroke="#dc2626" stroke-width="2"/>
+<text x="215" y="229.5" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">6 D3</text>
+<rect x="114" y="260" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="148" y="277.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">7 R2</text>
+<rect x="248" y="260" width="68" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="282" y="277.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">8 R3</text>
+<rect x="123" y="308" width="84" height="28" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="165" y="325.5" font-size="9.5" font-weight="700" fill="#94a3b8" text-anchor="middle">9 Keluar</text>
+</g>
+<line x1="12" y1="394" x2="356" y2="394" stroke="#e2e8f0" stroke-width="1"/>
+<text x="184.0" y="413" font-size="9.3" font-weight="600" fill="#991b1b" text-anchor="middle">Kontradiksi logika: A1 mengubah pinned true → false</text>
+</g>
+</svg>
