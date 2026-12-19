@@ -40,7 +40,7 @@ Mengikuti ketentuan UTS (*Boundary Value Analysis*):
 - **Kesimpulan UTS:** Seluruh **3 dari 3 kasus uji BVA lulus (100%)** tanpa cacat. Pemeriksaan konsistensi pada [Beranda V2](docs/bukti-uts-bva/04-verifikasi-beranda-v2.png) juga memastikan tepat 3 pengumuman dipin yang tampil.
 - **Artefak & Lampiran UTS:**
   - Kondisi awal & seluruh bukti layar: [`docs/bukti-uts-bva/`](docs/bukti-uts-bva/)
-  - Lampiran sesi chat UTS: [`sesi-pengujianBlackbox.md`](sesi-pengujianBlackbox.md) dan folder [`sesi chat/`](sesi%20chat/)
+  - Lampiran sesi chat UTS: [`sesi-pengujianBlackbox.md`](sesi-pengujianBlackbox.md) dan folder [`sesichatuts/`](sesichatuts/)
 
 ---
 
