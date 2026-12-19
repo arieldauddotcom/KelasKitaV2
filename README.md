@@ -21,6 +21,82 @@ V1 dan V2 berjalan di aplikasi yang sama. Pilihan versi disimpan di sesi, jadi h
 
 Panduan lengkap V2 dalam bentuk PDF: [`KelasKitaV2-Panduan.pdf`](KelasKitaV2-Panduan.pdf). Sumbernya `docs/panduan-v2.md`; bangun ulang dengan `bash docs/build-panduan.sh v2`.
 
+## Pengujian Perangkat Lunak (UTS & UAS)
+
+Aplikasi **KelasKita V2** telah diuji menggunakan dua pendekatan yang saling melengkapi pada fitur inti **Pin Pengumuman Kelas (`/pengumuman`)**: **Black-Box Testing (UTS)** dari sisi spesifikasi antarmuka pengguna dan **White-Box Testing (UAS)** dari sisi struktur percabangan kode internal.
+
+### 1. Pengujian Black-Box Testing — Analisis Nilai Batas (UTS)
+
+Mengikuti ketentuan UTS (*Boundary Value Analysis*):
+
+- **Fitur yang diuji:** Pin Pengumuman Kelas pada halaman `/pengumuman` di KelasKita V2.
+- **Aturan batas (`PIN-01`):** Maksimal **3** pengumuman dapat dipin ke atas dan tampil pada panel Pengumuman Kelas di Beranda V2 (`PengumumanController::BATAS_PIN = 3`). Jika sudah ada 3 pengumuman dipin, penyematan berikutnya harus ditolak.
+- **Nilai batas yang dipilih (BVA 3 nilai):** `2` (terdekat di bawah batas), `3` (tepat pada batas), dan `4` (terdekat di atas batas), dengan kondisi awal seragam: 4 pengumuman valid, 1 dipin, tanpa mengubah data lain selama eksekusi.
+
+| ID | Posisi Batas | Masukan & Kondisi Awal (`/pengumuman`) | Hasil yang Diharapkan | Hasil Aktual | Status | Bukti |
+| --- | --- | --- | --- | --- | :---: | --- |
+| **BB-01** | Di bawah batas (`2`) | 4 pengumuman valid, 1 dipin. Klik **Pin di beranda** pada kartu ke-2 (target total: 2). | Diterima; pesan sukses `"Pengumuman dipin ke atas."`, total dipin 2. | Banner hijau `"Pengumuman dipin ke atas."`, tampil 2 kartu berlabel `Dipin`. | **Lulus** | [Gambar BB-01](docs/bukti-uts-bva/01-bb01-pin-ke-2.png) |
+| **BB-02** | Tepat pada batas (`3`) | 4 pengumuman valid, 2 dipin. Klik **Pin di beranda** pada kartu ke-3 (target total: 3). | Diterima; pesan sukses `"Pengumuman dipin ke atas."`, total dipin 3. | Banner hijau `"Pengumuman dipin ke atas."`, tampil 3 kartu berlabel `Dipin`. | **Lulus** | [Gambar BB-02](docs/bukti-uts-bva/02-bb02-pin-ke-3.png) |
+| **BB-03** | Di atas batas (`4`) | 4 pengumuman valid, 3 dipin. Klik **Pin di beranda** pada kartu ke-4 (target total: 4). | Ditolak; pesan gagal `"Maksimal 3 pengumuman yang bisa dipin. Lepas pin salah satu dulu."`, total tetap 3. | Banner merah penolakan sesuai aturan, kartu ke-4 tetap belum dipin, total tetap 3. | **Lulus** | [Gambar BB-03](docs/bukti-uts-bva/03-bb03-pin-ke-4-ditolak.png) |
+
+- **Kesimpulan UTS:** Seluruh **3 dari 3 kasus uji BVA lulus (100%)** tanpa cacat. Pemeriksaan konsistensi pada [Beranda V2](docs/bukti-uts-bva/04-verifikasi-beranda-v2.png) juga memastikan tepat 3 pengumuman dipin yang tampil.
+- **Artefak & Lampiran UTS:**
+  - Kondisi awal & seluruh bukti layar: [`docs/bukti-uts-bva/`](docs/bukti-uts-bva/)
+  - Lampiran sesi chat UTS: [`sesi-pengujianBlackbox.md`](sesi-pengujianBlackbox.md) dan folder [`sesi chat/`](sesi%20chat/)
+
+---
+
+### 2. Pengujian White-Box Testing — Basis Path Testing (UAS)
+
+Mengikuti ketentuan UAS (*Basis Path Testing*):
+
+- **Tautan aplikasi:** InfinityFree (<https://kelaskita.infinityfree.me>) · Homeserver (<https://kelaskita.arieldaud.com>)
+- **Fungsi yang diuji:** `PengumumanController::pin(Pengumuman $pengumuman): RedirectResponse` pada [`app/Http/Controllers/PengumumanController.php`](app/Http/Controllers/PengumumanController.php) (baris `15` dan baris `37–50`), rute `POST /pengumuman/{pengumuman}/pin` (`pengumuman.pin`).
+- **Perilaku yang diharapkan:**
+  1. Jika `pinned === false` dan jumlah pin aktif `>= 3`, tolak tanpa mengubah basis data dan kembalikan pesan sesi `gagal` (`"Maksimal 3 pengumuman yang bisa dipin. Lepas pin salah satu dulu."`).
+  2. Jika `pinned === false` dan jumlah pin aktif `< 3`, ubah `pinned` menjadi `true` dan kembalikan pesan sesi `sukses` (`"Pengumuman dipin ke atas."`).
+  3. Jika `pinned === true`, evaluasi *short-circuit* `&&` melewati pengecekan kuota `count(*)`, ubah `pinned` menjadi `false`, dan kembalikan pesan sesi `sukses` (`"Pin pengumuman dilepas."`).
+
+#### Graf Alur Kontrol (CFG) & Kompleksitas Siklomatik
+
+Kondisi majemuk `&&` (baris 39–40) dan ekspresi ternary `? :` (baris 48) diuraikan menjadi 3 simpul keputusan biner (`D1`, `D2`, `D3`), menghasilkan **9 simpul (`1 Masuk` sampai `9 Keluar`)** dan **11 sisi (`e1` sampai `e11`)**:
+
+- **Rumus sisi & simpul:** `V(G) = E - N + 2 = 11 - 9 + 2 = 4`
+- **Rumus simpul predikat:** `V(G) = P + 1 = 3 + 1 = 4` (`D1`, `D2`, `D3`)
+- **Wilayah graf planar:** `V(G) = R = 3 wilayah tertutup + 1 wilayah luar = 4`
+
+![Control Flow Graph PengumumanController::pin()](docs/bukti-uas-basis-path/cfg-pengumuman-pin.svg)
+
+#### Jalur Independen & Hasil Pengujian
+
+Pengujian dijalankan otomatis lewat PHPUnit ([`tests/Feature/WhiteBoxPinPengumumanTest.php`](tests/Feature/WhiteBoxPinPengumumanTest.php)) dengan basis data SQLite in-memory terisolasi (`RefreshDatabase`) serta verifikasi log query SQL (`DB::enableQueryLog()`):
+
+| ID | Urutan Simpul | Masukan & Kondisi Awal | Hasil yang Diharapkan | Hasil Aktual & Cabang Dilewati | Status | Bukti |
+| --- | --- | --- | --- | --- | :---: | --- |
+| **WB-P1** | `1 → 2 → 3 → 4 → 9` | 3 dipin; target `pinned=false`. | Tolak (`gagal`), `pinned` tetap `false`, 1 query `count(*)`, 0 `update`. | Pesan `gagal` cocok, `pinned=false`, total 3. SQL: 1 `count(*)`, 0 `update`. Cabang `D1=Ya, D2=Ya, R1`. | **Lulus** | [Jejak WB-P1](docs/bukti-uas-basis-path/jejak-wb-p1.svg) |
+| **WB-P2** | `1 → 2 → 3 → 5 → 6 → 7 → 9` | 2 dipin; target `pinned=false`. | Terima (`sukses: Pengumuman dipin ke atas.`), `pinned=true`, total 3. | Pesan `sukses` cocok, `pinned=true`, total 3. SQL: `count(*)` lalu `update`. Cabang `D1=Ya, D2=Tidak, A1, D3=Ya, R2`. | **Lulus** | [Jejak WB-P2](docs/bukti-uas-basis-path/jejak-wb-p2.svg) |
+| **WB-P3** | `1 → 2 → 5 → 6 → 8 → 9` | 1 dipin (target `pinned=true`). | Lepas pin (`sukses: Pin pengumuman dilepas.`), *short-circuit* lewati `count(*)`. | Pesan `sukses` cocok, `pinned=false`, total 0. SQL: hanya `update` (0 `count(*)`). Cabang `D1=Tidak, A1, D3=Tidak, R3`. | **Lulus** | [Jejak WB-P3](docs/bukti-uas-basis-path/jejak-wb-p3.svg) |
+| **WB-P3b** *(Pelengkap)* | `1 → 2 → 5 → 6 → 8 → 9` | 3 dipin (kuota penuh); target salah satunya. | Lepas pin berhasil, total turun ke 2, query `count(*)` tetap dilewati. | Pesan `sukses` cocok, `pinned=false`, total 2. SQL: hanya `update` (0 `count(*)`). Cabang `D1=Tidak, A1, D3=Tidak, R3`. | **Lulus** | [SQL Trace](docs/bukti-uas-basis-path/bukti-trace-sql.svg) |
+| **WB-P4** | `1 → 2 → 5 → 6 → 7 → 9` | Tidak ada masukan sah untuk `D1=Tidak` sekaligus `D3=Ya`. | Jalur tidak dapat dijalankan (*infeasible path*). | Tidak dijalankan — `D1=Tidak` mensyaratkan `pinned=true`, lalu `A1` membaliknya ke `false`, sehingga `D3=Ya` mustahil dicapai. | **Tidak Layak** | [Jejak WB-P4](docs/bukti-uas-basis-path/jejak-wb-p4.svg) |
+
+- **Metrik cakupan (ruang lingkup `PengumumanController::pin()`):** **Edge Coverage 11/11 (100,00%)**, **Branch Coverage 6/6 (100,00%)**, dan **Statement Coverage 100,00%**.
+- **Kesimpulan & tindak lanjut UAS:** Seluruh 3 jalur basis layak + 1 uji pelengkap lulus (**4 tests, 32 assertions** pada PHPUnit; regresi penuh **62 tests, 270 assertions** lulus). **Tidak ditemukan cacat fungsional**, sehingga tidak diperlukan perbaikan kode maupun uji ulang cacat. Catatan pemeliharaan preventif: memakai `self::BATAS_PIN` pada pesan galat baris 41 serta mempertimbangkan transaksi terkunci untuk skala permintaan serentak besar.
+
+<details>
+<summary>Lihat bukti eksekusi PHPUnit & jejak query SQL aktual (UAS)</summary>
+
+![Bukti Eksekusi PHPUnit WhiteBoxPinPengumumanTest](docs/bukti-uas-basis-path/bukti-phpunit-testdox.svg)
+
+![Jejak Query SQL per Jalur Eksekusi](docs/bukti-uas-basis-path/bukti-trace-sql.svg)
+
+</details>
+
+- **Artefak & Lampiran UAS:**
+  - Laporan PDF UAS: [`LAPORAN UAS IPPL- MOHAMAD NAZRIL R. DAUD (531424083) SI D - White-Box Testing Basis Path Testing (KelasKita V2).pdf`](LAPORAN%20UAS%20IPPL-%20MOHAMAD%20NAZRIL%20R.%20DAUD%20%28531424083%29%20SI%20D%20-%20White-Box%20Testing%20Basis%20Path%20Testing%20%28KelasKita%20V2%29.pdf)
+  - Suite pengujian PHPUnit UAS: [`tests/Feature/WhiteBoxPinPengumumanTest.php`](tests/Feature/WhiteBoxPinPengumumanTest.php)
+  - Diagram CFG, peta 4 jalur, & log bukti: [`docs/bukti-uas-basis-path/`](docs/bukti-uas-basis-path/)
+  - Lampiran sesi chat UAS: [`sesi-pengujianWhitebox.md`](sesi-pengujianWhitebox.md), [`sesichatuas.md`](sesichatuas.md), dan folder [`sesichatuas/`](sesichatuas/) (termasuk [transkrip lengkap percakapan](sesichatuas/transkrip-chat-uas-lengkap.md))
+
 ## Latar belakang
 
 Informasi kelas biasanya tersebar: jadwal di grup chat, perubahan jam atau ruangan di pesan yang tenggelam, tugas di caption unggahan, dan pengingat deadline di kepala masing-masing. Akibatnya satu orang telat tahu kelas dipindah, yang lain lupa tenggat, dan tidak ada satu tempat yang bisa dicek bersama.
@@ -319,7 +395,7 @@ database/seeders/MahasiswaSeeder.php Data 22 mahasiswa untuk demo kelompok
 php artisan test
 ```
 
-58 tes mencakup pengelompokan tanggal di beranda, urutan jam, tampilan online vs tatap muka, dosen wajib & team teaching, validasi jadwal dan tugas, filter mata kuliah, penghapusan berantai, pemilih versi V1/V2, pengumuman & batas pin, generator kelompok, data mahasiswa, serta kas dan saldonya.
+62 tes (270 assertions) mencakup pengelompokan tanggal di beranda, urutan jam, tampilan online vs tatap muka, dosen wajib & team teaching, validasi jadwal dan tugas, filter mata kuliah, penghapusan berantai, pemilih versi V1/V2, pengumuman & batas pin, pengujian white-box *Basis Path Testing* pada `PengumumanController::pin()` (`tests/Feature/WhiteBoxPinPengumumanTest.php`), generator kelompok, data mahasiswa, serta kas dan saldonya.
 
 ## Catatan
 
@@ -332,4 +408,4 @@ php artisan test
 
 - Nama : MOHAMAD NAZRIL R. DAUD
 - NIM : 531424083
-- Kelas : D
+- Kelas : SI-D
