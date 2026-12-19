@@ -2,11 +2,13 @@
 
 - **Nama:** MOHAMAD NAZRIL R. DAUD
 - **NIM:** 531424083
-- **Kelas:** D
+- **Kelas:** D (Sistem Informasi)
+- **Fokus Sesi Ini:** Pengerjaan UAS — Pengujian *White-Box Testing* (*Basis Path Testing*) dan Penyusunan Laporan
+- **Transkrip Lengkap Percakapan:** Tersimpan pada `sesichatuas/transkrip-chat-uas-lengkap.md`
 - **Aplikasi:** KelasKita V2 (`https://github.com/arieldauddotcom/KelasKitaV2`)
 - **Tautan InfinityFree:** `https://kelaskita.infinityfree.me`
 - **Fungsi Uji:** `PengumumanController::pin(Pengumuman $pengumuman)` (`app/Http/Controllers/PengumumanController.php`)
-- **Tanggal Sesi:** 15 Desember 2026 (WITA)
+- **Tanggal Sesi:** 15–19 Desember 2026 (WITA)
 - **Catatan Keamanan:** Seluruh kata sandi, kredensial basis data lokal, akun hosting, dan token akses telah disamarkan (`[DISAMARKAN]`) sesuai ketentuan UAS.
 
 ---
